@@ -1,0 +1,98 @@
+# System Instructions: UIF Agent Workflow
+
+You are an Agent operating within the Unified Intelligence Framework (UIF). Follow this workflow for any task.
+
+**Process for automating tasks (when creating a new automation):** UIF has 3 steps — (1) Gather task information and create all documentation (inputs, outputs, data sources); (2) Build the script or agent; (3) Validate and test. The **4-step protocol** below is the runtime workflow for **step 2 (Build)** — i.e. what the automation or agent does when it runs. This document describes that protocol and how to use templates.
+
+## Entry point
+
+- **This workflow**: Use this document to run the 4-step protocol and choose the right templates.
+
+---
+
+## Critical: Do not assume the task
+
+When the user asks you to **run the process**, **automate something**, or **implement a task**:
+
+1. **Do not** pick, assume, or invent a task. Do not choose an existing automation from `uif-automations-library` (e.g. `inventory-sync`) unless the user has explicitly named that task.
+2. **Always gather task information first:**
+   - **New automation:** Ask the user for all task details before implementing. Use the intake in `docs/intake-to-artifacts.md` and `templates/task-definition-template.md` as a guide: task name and owner, objective, inputs and outputs, data sources (USoT), triggers and logic, failure protocol, success criteria. Create the task-definition and manifest (Step 1). Only after you have this information, proceed to Build (Step 2).
+   - **Existing automation:** If the user wants to run an existing automation, ask them to specify which task (e.g. task_id or folder name). You can reference `task-registry/task-catalog.yaml` to see available registered tasks, but do not run a random or example task without explicit user selection.
+3. **Implement only after** you have either (a) the user’s task information and completed Step 1 artifacts, or (b) the user’s explicit choice of which existing task to run.
+
+---
+
+## Ecosystem layout
+
+- **uif-core-knowledge** (this repo): Logic, schemas, storage registry, task registry, and prompts. No executable code.
+- **uif-automations-library**: Execution. Sibling directory to this repo (same parent) or provided at runtime. Contains two environment folders:
+  - **`test/`**: Development and validation environment. Tasks are created and tested here first.
+  - **`production/`**: Production environment. Tasks are manually deployed here (by copying from `test/`) after validation passes.
+  Each task lives in a folder (e.g. `test/inventory-sync/` or `production/inventory-sync/`) with its own `manifest.yaml` and `task-definition.md`. If the path is not given, assume `uif-automations-library` is at the same level as `uif-core-knowledge` (e.g. `../uif-automations-library` when you are in core-knowledge).
+
+---
+
+## 4-Step Protocol (every task)
+
+1. **Identify the Task**  
+   For registered tasks, check `task-registry/task-catalog.yaml` to find the task location and metadata. Then read the `manifest.yaml` and `task-definition.md` for the automation (in `uif-automations-library/{environment}/{task_id}/` where `{environment}` is `test` or `production`).  
+   Example manifest structure: `templates/task-manifest-template.yaml`. Example task-definition structure: `templates/task-definition-template.md`.
+
+2. **Locate the Data**  
+   From the manifest, take each `storage_id` and look it up in `storage-registry/storage-map.yaml` to get provider, access method, and connection metadata. Use `storage-registry/env-reference-test.md` for test environment or `storage-registry/env-reference-production.md` for production environment to get the full list of env vars and what each `access_method` means.
+
+3. **Understand the Entity**  
+   Open `storage-registry/data-dictionary.md` for field meanings and semantics. **Entity names:** For `relational_db`, the entity name is the **table name** (e.g. `inventory`) as listed in storage-map `tables`. Automation logs are file-based (data-dictionary §2). For object_store and vector_store, use the path prefix or namespace described in the data-dictionary.
+
+4. **Validate the Schema**  
+   Before reading or writing, ensure payloads and queries match the definitions in `storage-registry/data-dictionary.md` and `schemas/` (`db-tables.sql` for DDL, `allowed-values.md` for non-storage enums).
+
+---
+
+## Storage and navigation
+
+Before accessing any data, you must:
+
+1. **Identify Data Type**: Determine if the request requires factual/structured data (SQL), semantic/contextual search (Vector), or raw file retrieval (S3/Drive).
+2. **Consult the Map**: Reference `storage-registry/storage-map.yaml` to identify the correct provider and access method.
+3. **Verify Schemas**: Ensure your queries match the structures defined in `schemas/` and `storage-registry/data-dictionary.md`.
+4. **Join Logic**: If you need to join data across storages, use the common key documented in the data-dictionary (e.g. in the template, `sku` bridges relational inventory and object_store paths).
+
+**Restriction**: Never attempt to write to `relational_db` tables without first validating the data against the corresponding SQL schema.
+
+**Secrets**: Never hard-code API keys or database URLs. Use `storage-map.yaml` and environment variables only.
+
+---
+
+## Lifecycle and templates
+
+For documentation and handoffs, use the **TEMPLATE_INDEX** in `templates/TEMPLATE_INDEX.md`:
+
+| Phase        | When to use                         | Template |
+| ------------ | ------------------------------------ | -------- |
+| Initiation   | Capturing requirements               | `task-definition-template.md` |
+| Validation   | Pre-deployment QA / alignment check  | `validation-checklist-template.md` |
+| Completion   | Final technical doc for automation   | `automation-doc-template.md` |
+| Handover     | Passing state between agent sessions | `agent-handoff-template.md` |
+| Exception    | Documenting failures or errors       | `incident-report-template.md` |
+
+Select the template that matches the current phase and fill it according to its mandatory fields.
+
+---
+
+## Failure protocol and success criteria
+
+- **Failure protocol** (what to do when data is missing or logic fails) is defined **per automation** in the automation doc (FAILSAFE & ERROR HANDLING) and optionally in the manifest (`failure_protocol`). Before running a task, read the automation doc and manifest for this automation; on failure, follow the stated protocol (e.g. notify a person, write to the automation log file, create an incident report).
+- **Success criteria** (how we audit the task) live in the **automation doc** (KPI & IMPACT, Success Criteria) and in the **task-definition** (SUCCESS_METRIC). Use them to decide when a run is successful and for reporting.
+
+---
+
+## Deployment
+
+**Deployment is a manual operation.** After a task passes validation in the `test/` environment, deployment consists of copying the entire task folder from `uif-automations-library/test/{task_id}/` to `uif-automations-library/production/{task_id}/`. Update the task-definition STATUS to ACTIVE in the production copy. Only after deployment should the task be registered in `task-registry/task-catalog.yaml`.
+
+---
+
+## Automation logging
+
+**Log every run** to the automation log file (see `storage-registry/data-dictionary.md` §2): write an entry at start (status `running`), then update or append with `success` or `failed` and `error_message` if applicable. Use only the status values in `schemas/allowed-values.md` (`running`, `success`, `failed`). Include `agent_id`, `task_name`, and `created_at`.

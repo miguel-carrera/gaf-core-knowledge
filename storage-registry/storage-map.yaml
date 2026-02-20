@@ -1,0 +1,38 @@
+# TEMPLATE: Customize storage nodes, aliases, and env vars for your environment.
+# When you add/remove nodes or change table lists, bump version and update data-dictionary.md + schemas/.
+# Example aliases (PrimarySQL, MediaVault, etc.) and table names (inventory) are placeholders—replace with your project's.
+version: "1.0"
+environment: production
+description: "Global registry of storage locations for the UIF ecosystem."
+
+# Customize: add/remove nodes; set your real env var names, tables, index, and bucket names.
+storage_nodes:
+  relational_db:
+    alias: "PrimarySQL"
+    type: "postgresql"
+    access_method: "SQL_CLIENT"
+    purpose: "Transactional records and inventory levels. (Automation logs are file-based; see data-dictionary §2.)"
+    host_env_var: "DB_HOST"
+    tables: [inventory]
+
+  object_store:
+    alias: "MediaVault"
+    type: "s3_compatible"
+    access_method: "BOTO3"
+    purpose: "Raw PDFs, high-res images, and large CSV exports."
+    bucket_env_var: "S3_BUCKET_NAME"
+    region: "us-east-1"
+
+  vector_store:
+    alias: "SemanticBrain"
+    type: "pinecone"
+    access_method: "VECTOR_API"
+    purpose: "Embeddings for RAG, documentation search, and product matching."
+    index_name: "uif-knowledge-base"
+    dimension: 1536
+
+  cache_layer:
+    alias: "FastState"
+    type: "redis"
+    access_method: "KEY_VALUE"
+    purpose: "Agent session memory and temporary processing locks."
