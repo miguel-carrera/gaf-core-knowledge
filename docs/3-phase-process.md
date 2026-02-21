@@ -82,6 +82,15 @@ During this phase, the developer or AI must follow the **4-Step Protocol** as th
 - **USoT Only:** The automation must rely solely on the Unified Source of Truth. No shadow data or local files.
 - **Schema Validation:** Before writing to any storage, validate payloads against `schemas/db-tables.sql` and `storage-registry/data-dictionary.md`.
 - **No Hardcoded Secrets:** All credentials must come from environment variables via `env-reference-test.md` or `env-reference-production.md`.
+- **Runtime Self-Contained:** The automation must run without uif-core-knowledge. Use core-knowledge at build time only. At runtime, use env vars for connections; do not import or read core-knowledge files.
+
+### Automation Runtime and Language
+
+Use the settings in `project-config.yaml`:
+- **`automation_runtime`** — Execution environment (`python` or `nodejs`). Determines package manager and file conventions.
+- **`automation_language`** — Script syntax (`python`, `javascript`, or `typescript`). When runtime is `nodejs`, use `javascript` or `typescript`; when runtime is `python`, use `python`.
+
+**Defaults:** runtime `python`, language `python`. Override only if the user explicitly requests a different runtime or language for this specific task.
 
 ### Implementation Location
 

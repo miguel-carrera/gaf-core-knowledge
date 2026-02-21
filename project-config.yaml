@@ -1,0 +1,19 @@
+# TEMPLATE: Project-level configuration for the UIF ecosystem.
+# Copy and customize for your project. This file is read during initial setup and by agents when building automations.
+#
+# When creating new automations, agents use these settings to ensure consistency across the automation library.
+
+version: "1.0"
+description: "UIF project configuration — defines defaults for automations and agent behavior."
+
+# Preferred runtime for automation scripts.
+# Determines package manager and file conventions (e.g. package.json + npm vs requirements.txt + pip).
+# Supported values: python, nodejs
+automation_runtime: python
+
+# Preferred language for automation scripts.
+# Used when implementing new automations in Phase 2 (Build).
+# - When runtime=python: use python
+# - When runtime=nodejs: use javascript or typescript
+# Supported values: python, javascript, typescript
+automation_language: python

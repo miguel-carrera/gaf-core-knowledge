@@ -22,13 +22,33 @@ When the user asks you to **run the process**, **automate something**, or **impl
 
 ---
 
+## Build vs. run: no runtime dependency on core-knowledge
+
+- **Build time**: Use uif-core-knowledge as the source of truth. Consult storage-map, data-dictionary, schemas, env-reference, and templates.
+- **Run time**: The uif-automations-library must run any automation **without needing uif-core-knowledge**. Each task must be self-contained for execution. Do not import, read, or reference uif-core-knowledge files at runtime. Use environment variables for all connection details; schema and storage knowledge must be baked into the code at build time.
+
+---
+
+## Automation runtime and language
+
+Before implementing automation code (Phase 2, Build), read `project-config.yaml` in uif-core-knowledge. Use:
+
+- **`automation_runtime`** — Execution environment (e.g. `python`, `nodejs`). Determines package manager (pip vs npm), entry points (e.g. `package.json` vs `requirements.txt`), and file conventions.
+- **`automation_language`** — Script syntax (`python`, `javascript`, `typescript`). When runtime is `nodejs`, use `javascript` or `typescript`; when runtime is `python`, use `python`.
+
+**Defaults:** runtime `python`, language `python`. If the user explicitly requests a different runtime or language for a specific task, honor that request for that task only.
+
+---
+
 ## Ecosystem layout
 
-- **uif-core-knowledge** (this repo): Logic, schemas, storage registry, task registry, and prompts. No executable code.
-- **uif-automations-library**: Execution. Sibling directory to this repo (same parent) or provided at runtime. Contains two environment folders:
-  - **`test/`**: Development and validation environment. Tasks are created and tested here first.
-  - **`production/`**: Production environment. Tasks are manually deployed here (by copying from `test/`) after validation passes.
-  Each task lives in a folder (e.g. `test/inventory-sync/` or `production/inventory-sync/`) with its own `manifest.yaml` and `task-definition.md`. If the path is not given, assume `uif-automations-library` is at the same level as `uif-core-knowledge` (e.g. `../uif-automations-library` when you are in core-knowledge).
+- **uif-core-knowledge** (this repo): Logic, schemas, storage registry, task registry, project config, and prompts. No executable code.
+- **uif-automations-library**: Execution. Sibling directory to this repo (same parent) or provided at runtime. **Root structure is fixed** — only these four folders are permitted at root:
+  - **`Test/`**: Development and validation environment. Tasks are created and tested here first.
+  - **`Production/`**: Production environment. Tasks are manually deployed here (by copying from `Test/`) after validation passes.
+  - **`logs/`**: Local storage for automation run logs.
+  - **`shared/`**: Shared utilities and clients used across automations; avoid duplicating code per task.
+  Each task lives in a folder (e.g. `Test/inventory-sync/` or `Production/inventory-sync/`) with its own `manifest.yaml` and `task-definition.md`. If the path is not given, assume `uif-automations-library` is at the same level as `uif-core-knowledge` (e.g. `../uif-automations-library` when you are in core-knowledge).
 
 ---
 

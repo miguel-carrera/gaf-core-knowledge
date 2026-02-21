@@ -67,9 +67,10 @@ Follow the **3-Phase Process** (see [3-phase-process.md](./3-phase-process.md) f
    - **Step 2:** Locate the Data (Consult storage-map.yaml)
    - **Step 3:** Understand the Entity (Use data-dictionary.md)
    - **Step 4:** Validate the Schema (Check against schemas before reading/writing)
-2. Implement automation code in test folder
-3. Create `automation-doc.md` using `templates/automation-doc-template.md`
-4. Test in test environment
+2. **Check project config:** Read `project-config.yaml` for `automation_runtime` (e.g. python, nodejs) and `automation_language` (e.g. python, javascript, typescript). Use these when implementing unless the user explicitly requests otherwise for this task.
+3. Implement automation code in test folder
+4. Create `automation-doc.md` using `templates/automation-doc-template.md`
+5. Test in test environment
 
 #### Phase 3: Validation & Testing
 1. Run validation checklist using `templates/validation-checklist-template.md`
@@ -87,6 +88,7 @@ Follow the **3-Phase Process** (see [3-phase-process.md](./3-phase-process.md) f
 - **USoT Only:** All data must come from Unified Source of Truth
 - **Schema Validation:** Validate all writes against schemas
 - **No Hardcoded Secrets:** Use environment variables only
+- **Runtime Self-Contained:** Automations must run without uif-core-knowledge. Use core-knowledge at build time; at runtime, use env vars for connections only. No imports or reads of core-knowledge files at runtime.
 
 ### Result
 
