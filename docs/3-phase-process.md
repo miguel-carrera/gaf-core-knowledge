@@ -205,9 +205,9 @@ An automation is only **"Deployment Ready"** once:
 
 1. **Copy to Production:** Manually copy the entire task folder from `uif-automations-library/test/{task_id}/` to `uif-automations-library/production/{task_id}/`
 2. **Update Status:** Set task-definition STATUS to `ACTIVE` in the production copy
-3. **Register Task:** Add entry to `task-registry/task-catalog.yaml` with:
+3. **Register Task:** Add entry to `task-registry/task-catalog.yaml` (Task Registry) with:
    - task_id, name, version
-   - status: ACTIVE
+   - status: ACTIVE (signals task is production-ready)
    - complexity_tier, owner, trigger
    - environment: production
    - storage_dependencies summary

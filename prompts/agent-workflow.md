@@ -109,7 +109,7 @@ Select the template that matches the current phase and fill it according to its 
 
 ## Deployment
 
-**Deployment is a manual operation.** After a task passes validation in the `test/` environment, deployment consists of copying the entire task folder from `uif-automations-library/test/{task_id}/` to `uif-automations-library/production/{task_id}/`. Update the task-definition STATUS to ACTIVE in the production copy. Only after deployment should the task be registered in `task-registry/task-catalog.yaml`.
+**Deployment is a manual operation.** After a task passes validation in the `test/` environment, deployment consists of copying the entire task folder from `uif-automations-library/test/{task_id}/` to `uif-automations-library/production/{task_id}/`. Update the task-definition STATUS to ACTIVE in the production copy. The task's status in the Task Registry is then updated to ACTIVE via `task-registry/task-catalog.yaml`.
 
 ---
 

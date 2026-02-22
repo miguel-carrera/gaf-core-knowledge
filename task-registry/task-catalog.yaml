@@ -16,7 +16,7 @@ registered_tasks:
     task_id: inventory-sync
     name: "Inventory Sync from Google Drive"
     version: "1.0.0"
-    status: ACTIVE  # Must be ACTIVE to be registered. Other statuses: DRAFT, APPROVED, IN_DEVELOPMENT
+    status: ACTIVE  # Must be ACTIVE to be registered. Other statuses: DRAFT, APPROVED, IN_DEVELOPMENT, DEPRECATED
     complexity_tier: MID_COMPLEX  # SIMPLE | MID_COMPLEX | COMPLEX
     owner: "Operations Team"
     trigger: SCHEDULE  # EVENT | SCHEDULE | MANUAL

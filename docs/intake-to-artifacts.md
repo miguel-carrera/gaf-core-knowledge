@@ -56,7 +56,7 @@ Follow these steps to complete Phase 1 (Intake & Documentation):
    - Use `templates/task-definition-template.md` as the template
    - Fill sections 1–5 from intake data
    - **Critical:** Set STORAGE_ID and ENTITY to match `storage-map.yaml` (for relational_db, entity name = table name)
-   - Set STATUS to `DRAFT` or `APPROVED` (not ACTIVE until production deployment)
+   - Set STATUS to `DRAFT` (or `APPROVED` after sign-off; not ACTIVE until production deployment)
 
 4. **Create manifest** — At `uif-automations-library/test/{task_id}/manifest.yaml`:
    - Use `templates/task-manifest-template.yaml` as the template

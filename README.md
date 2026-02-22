@@ -16,7 +16,7 @@ This repository contains seven core components that form the Control Plane:
 - **Storage Map** (`storage-registry/storage-map.yaml`) — Master directory mapping every data entity to its physical location and connection metadata
 - **Data Dictionary** (`storage-registry/data-dictionary.md`) — Semantic layer defining what every data field means
 - **Schema Registry** (`schemas/`) — Technical blueprints (SQL, JSON) for data validation
-- **Task Registry** (`task-registry/task-catalog.yaml`) — Central catalog of all active, validated automations
+- **Task Registry** (`task-registry/task-catalog.yaml`) — Central catalog of all identified tasks; tracks STATUS (DRAFT, APPROVED, IN_DEVELOPMENT, ACTIVE, DEPRECATED)
 - **Environment Reference** (`storage-registry/env-reference-*.md`) — Credential mapping guide for Test and Production environments
 - **System Instructions** (`prompts/agent-workflow.md`) — Foundational operating procedures and behavioral constraints
 
@@ -39,5 +39,5 @@ From there, use the **storage-registry** (storage-map, data-dictionary, env-refe
 - **Task complexity tiers:** [docs/task-complexity-tiers.md](./docs/task-complexity-tiers.md) — SIMPLE, MID_COMPLEX, COMPLEX classifications
 - **How requirement intake maps to artifacts:** [docs/intake-to-artifacts.md](./docs/intake-to-artifacts.md) — Detailed Phase 1 guide for mapping requirements to UIF artifacts
 - **Templates:** [templates/TEMPLATE_INDEX.md](./templates/TEMPLATE_INDEX.md) — Documentation templates for each lifecycle phase
-- **Registered tasks catalog:** [task-registry/task-catalog.yaml](./task-registry/task-catalog.yaml) — Central registry of deployed automations
+- **Registered tasks catalog:** [task-registry/task-catalog.yaml](./task-registry/task-catalog.yaml) — Central registry of tasks; production tasks have STATUS=ACTIVE (see `schemas/allowed-values.md` for full status lifecycle)
 - **Required environment variables:** [storage-registry/env-reference-test.md](./storage-registry/env-reference-test.md) (test) | [storage-registry/env-reference-production.md](./storage-registry/env-reference-production.md) (production)

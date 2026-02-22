@@ -28,8 +28,8 @@ The Unified Intelligence Framework operates through five distinct operational wo
 
 2. **Create formal record:**
    - Document requirements in a structured format
-   - Add to **Registered Task List** (this can be a tracking system, spreadsheet, or task management tool)
-   - Assign task_id (unique identifier)
+   - Add to **Task Registry** with status **DRAFT** (this can be via `task-registry/task-catalog.yaml` or a tracking system; assign task_id)
+   - Once requirements are formally signed off, update status to **APPROVED**
 
 3. **Verify prerequisites:**
    - Ensure all required data sources exist in `storage-registry/storage-map.yaml`
@@ -38,7 +38,7 @@ The Unified Intelligence Framework operates through five distinct operational wo
 
 ### Result
 
-A formally registered task ready for automation development. The task is documented and ready to proceed to the "Automate" workflow.
+A formally registered task added to the Task Registry with status **DRAFT** (or **APPROVED** after sign-off). The task is documented and ready to proceed to the "Automate" workflow.
 
 ### Reference
 
@@ -92,7 +92,7 @@ Follow the **3-Phase Process** (see [3-phase-process.md](./3-phase-process.md) f
 
 ### Result
 
-A completed automation script or agent, validated and ready for deployment.
+The task status is **IN\_DEVELOPMENT** during the build. A completed automation script or agent, validated and ready for deployment.
 
 ### Reference
 
@@ -216,7 +216,7 @@ An improved automation that remains synchronized with business needs and framewo
 
 ### Result
 
-The task is officially added to the **Task Catalog**, making it available for live operational use and recognized as a stable company asset.
+The task's status in the **Task Registry** is updated to **ACTIVE**, signaling it is a stable, production-ready asset available for live operational use.
 
 ### Post-Deployment
 

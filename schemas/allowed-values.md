@@ -4,6 +4,20 @@
 
 ---
 
+## Task definition STATUS (task-definition.md, task-catalog.yaml)
+
+| Value | Meaning |
+|-------|---------|
+| `DRAFT` | Requirements captured; not yet approved or implemented. |
+| `APPROVED` | Requirements approved; ready for implementation. |
+| `IN_DEVELOPMENT` | Implementation in progress (Phase 2). |
+| `ACTIVE` | Deployed to production; live and in use. |
+| `DEPRECATED` | Retired or superseded; used when removing a task from active use. |
+
+Use one of these in the STATUS field of task-definition.md. Only tasks with STATUS=ACTIVE are listed in task-catalog.yaml (production). DEPRECATED is used when retiring a task from the catalog.
+
+---
+
 ## Automation logs STATUS (run / task log)
 
 | Value | Meaning |
