@@ -20,6 +20,8 @@ Every automation is classified as **SIMPLE** (Tier 1), **MID_COMPLEX**, or **COM
 
 **MID_COMPLEX** tasks typically orchestrate 2-3 Simple Tasks that have each independently passed the 4-Step Protocol.
 
+**Folder convention for decomposed tasks:** For MID_COMPLEX and COMPLEX tasks, all internal simple sub-task modules that belong to the same `task_id` must live inside the same `{environment}/{task_id}/` folder (as separate code files/functions). Do **not** create separate task folders or separate `task_id` entries in the Task Registry for these internal simple sub-task modules unless they are explicitly intended to be reused as standalone tasks across multiple workflows.
+
 ---
 
 ## Agent Guidance
