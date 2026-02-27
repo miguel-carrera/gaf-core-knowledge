@@ -23,6 +23,11 @@ registered_tasks:
     environment: production  # test | production
     registered_at: "2026-01-01T00:00:00Z"
     location: "../uif-automations-library/production/inventory-sync"  # Relative path from uif-core-knowledge (production environment)
+    shared_dependencies:  # Shared library dependencies; folder names inside uif-automations-library/shared
+      - name: "google-drive-client"
+        folder: "clients/google-drive"  # relative to uif-automations-library/shared; folder name may include version, e.g. clients/google-drive-v1
+      - name: "log-writer"
+        folder: "clients/log-writer"
     storage_dependencies:  # Summary of storage nodes used
       - storage_id: relational_db
         access: [read, write]
@@ -37,7 +42,7 @@ registered_tasks:
 # 1. Complete Step 1-3 of the automation process (Gather & document → Build → Validate & test) in test/ environment
 # 2. Manually deploy validated task to production/ by copying the task folder from test/{task_id}/ to production/{task_id}/
 # 3. Ensure task-definition STATUS is set to ACTIVE in production copy
-# 4. Add entry here with all required fields (environment: production, location points to production/)
+# 4. Add entry here with all required fields (environment: production, location points to production/, shared_dependencies mapped to folder names under shared/)
 # 5. Update last_updated timestamp
 # 6. Commit changes to version control
 

@@ -23,6 +23,15 @@ storage_dependencies:
     entities: [session]
     access: [read, write]
 
+# Shared library clients this automation depends on.
+# Folder paths are relative to uif-automations-library/shared and may include version in the folder name
+# (e.g. clients/google-drive-v1.x.x, clients/log-writer-v2.x.x).
+shared_dependencies:
+  - name: google-drive-client
+    folder: clients/google-drive-v1.x.x
+  - name: log-writer
+    folder: clients/log-writer-v2.x.x
+
 # What to do when data is missing or the task fails (e.g. notify, fallback). Also document in automation doc FAILSAFE & ERROR HANDLING.
 failure_protocol:
   on_data_missing: "Log to automation log file with status failed; notify #ops on Slack."

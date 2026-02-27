@@ -202,6 +202,9 @@ An improved automation that remains synchronized with business needs and framewo
        environment: production
        registered_at: "{ISO-8601 timestamp}"
        location: "../uif-automations-library/production/{task_id}"
+       shared_dependencies:
+         - name: "{shared_lib_name}"
+           folder: "clients/{shared_lib_folder}"  # relative to uif-automations-library/shared; folder name may include version, e.g. clients/{shared_lib_folder}-v1
        storage_dependencies:
          - storage_id: {storage_id}
            access: [read, write]
