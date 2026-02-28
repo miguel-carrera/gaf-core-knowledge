@@ -9,13 +9,17 @@
 
 const path = require('path');
 const fs = require('fs');
+const YAML = require('yaml');
 const {
   AUTOMATIONS_LIBRARY_PATH,
   AUTOMATIONS_LIBRARY,
 } = require('./config.js');
 const { registerOrUpdateTask } = require('./register-task.js');
 
-const { TEST_DIR, PRODUCTION_DIR } = AUTOMATIONS_LIBRARY;
+const { TEST_DIR, PRODUCTION_DIR, SHARED_DIR } = AUTOMATIONS_LIBRARY;
+
+/** Published library folder name ends with _v<n.n.n> */
+const PUBLISHED_VERSION_REGEX = /_v\d+\.\d+\.\d+$/;
 
 function copyRecursive(src, dest) {
   const stat = fs.statSync(src);
@@ -34,6 +38,33 @@ function setTaskDefinitionStatus(taskDefPath, status) {
   content = content.replace(/^STATUS:\s*.*$/m, 'STATUS: ' + status);
   content = content.replace(/^(-\s*\*\*STATUS\*\*:\s*).*$/m, '$1' + status);
   fs.writeFileSync(taskDefPath, content);
+}
+
+/**
+ * Returns folder paths (relative to shared/) that are development libraries (not published).
+ * Published = folder name ends with _v<n.n.n>. Dev = no version suffix.
+ */
+function getUnpublishedSharedDependencies(taskDir) {
+  const manifestPath = path.join(taskDir, 'manifest.yaml');
+  if (!fs.existsSync(manifestPath)) return [];
+  const raw = fs.readFileSync(manifestPath, 'utf8');
+  const manifest = YAML.parse(raw);
+  const deps = manifest && manifest.shared_dependencies;
+  if (!Array.isArray(deps) || deps.length === 0) return [];
+
+  const sharedRoot = path.join(AUTOMATIONS_LIBRARY_PATH, SHARED_DIR);
+  const unpublished = [];
+  for (const dep of deps) {
+    const folder = dep.folder || dep.name;
+    if (!folder || typeof folder !== 'string') continue;
+    const absPath = path.join(sharedRoot, folder);
+    if (!fs.existsSync(absPath)) continue;
+    const folderName = path.basename(folder);
+    if (!PUBLISHED_VERSION_REGEX.test(folderName)) {
+      unpublished.push(folder);
+    }
+  }
+  return unpublished;
 }
 
 function main() {
@@ -56,6 +87,19 @@ function main() {
   }
   if (!fs.existsSync(srcDir)) {
     console.error('Test task folder not found:', srcDir);
+    process.exit(1);
+  }
+
+  const unpublished = getUnpublishedSharedDependencies(srcDir);
+  if (unpublished.length > 0) {
+    console.error('Deploy aborted. The following shared libraries are in development (not published).');
+    console.error('Production tasks must use only published libraries (folder name must end with _v<n.n.n>).');
+    console.error('Publish them with: node scripts/publish-library.js <category> <library_name> [major|minor|patch]');
+    console.error('');
+    console.error('Unpublished shared dependencies:');
+    unpublished.forEach((f) => console.error('  -', f));
+    console.error('');
+    console.error('After publishing, update the task manifest to reference the versioned folder (e.g. clients/log-writer_v1.0.0).');
     process.exit(1);
   }
 

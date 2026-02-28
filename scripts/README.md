@@ -42,6 +42,8 @@ See **docs/operational-workflows.md** §1 (Register) and §4 (Deploy) for the fu
 
 Copies the task folder from `Test/<task_id>/` to `Production/<task_id>/`, sets `STATUS: ACTIVE` in `task-definition.md`, and updates the task entry in **task-registry/task-catalog.yaml** (status ACTIVE, environment production). If the task is not yet in the catalog, the script reminds you to add it with register-task.js.
 
+**Pre-deploy check:** All shared libraries listed in the task's `manifest.yaml` must be **published** (folder name must end with `_v<n.n.n>`). If any dependency is a development library (no version in the name), deploy is aborted with a message listing them. Publish those libraries first with `publish-library.js`, then update the manifest to reference the versioned folders.
+
 ```bash
 node scripts/deploy-task.js <task_id>
 # Example:
