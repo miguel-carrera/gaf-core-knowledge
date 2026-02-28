@@ -67,3 +67,13 @@ Agents and scripts must use the Knowledge Hub (this repo's storage-registry + sc
 
 - **Where it is expressed:** All rules, schemas, and data definitions live in **uif-core-knowledge** (storage-registry, schemas, data-dictionary). When these are updated, all automations automatically inherit the changes without requiring code modifications. The Brain components (Storage Map, Data Dictionary, Schema Registry) are the authoritative sources.
 - **Agent rule:** Always reference the Brain (uif-core-knowledge) as the authoritative source for rules, schemas, and data definitions. Never hard-code business logic or data structures that should be defined in the Brain. When a schema or rule changes in the Brain, all automations must immediately follow the new definition. If you need to change a business rule or data structure, update it in the Brain first, not in individual automation scripts.
+
+---
+
+## Shared Libraries (Published and Immutable)
+
+**Shared libraries** in `uif-automations-library/shared/` (e.g. clients, utilities) can be in **development** (folder name = `<lib-name>`) or **published** (folder name = `<lib-name>_v<n.n.n>` with major.minor.patch). Only the development folder is changed; publishing creates a new versioned folder by copying from it.
+
+- **Published libraries are immutable.** Once a versioned folder exists (e.g. `log-writer_v1.0.0`), it must never be modified, overwritten, or "re-released." Fixes or changes require publishing a new version (e.g. patch bump to `1.0.1`).
+- **Where it is expressed:** Full definition, version rules, and immutability are in [shared-libraries.md](./shared-libraries.md). The publish script is `scripts/publish-library.js`.
+- **Agent rule:** Do not edit or delete anything inside a published versioned folder (`*_v<n.n.n>`). Reference only the version your task declares in its manifest; do not assume you can change a published library in place.
