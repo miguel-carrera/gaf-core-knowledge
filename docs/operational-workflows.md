@@ -55,7 +55,7 @@ For detailed mapping of requirements to artifacts, see [intake-to-artifacts.md](
 Follow the **3-Phase Process** (see [3-phase-process.md](./3-phase-process.md) for complete details):
 
 #### Phase 1: Intake & Documentation
-1. Create task folder: `uif-automations-library/test/{task_id}/`
+1. Create task folder: `Test/{task_id}/` (relative to automations library root)
 2. Create `task-definition.md` using `templates/task-definition-template.md`
 3. Create `manifest.yaml` using `templates/task-manifest-template.yaml`
 4. Map all data sources to `storage-map.yaml` and `data-dictionary.md`
@@ -90,7 +90,7 @@ Follow the **3-Phase Process** (see [3-phase-process.md](./3-phase-process.md) f
 - **USoT Only:** All data must come from Unified Source of Truth
 - **Schema Validation:** Validate all writes against schemas
 - **No Hardcoded Secrets:** Use environment variables only
-- **Runtime Self-Contained:** Automations must run without uif-core-knowledge. Use core-knowledge at build time; at runtime, use env vars for connections only. No imports or reads of core-knowledge files at runtime.
+- **Runtime Self-Contained:** Automations must run without core-knowledge. Use core-knowledge at build time; at runtime, use env vars for connections only. No imports or reads of core-knowledge files at runtime.
 
 ### Result
 
@@ -126,7 +126,7 @@ The task status is **IN\_DEVELOPMENT** during the build. A completed automation 
    - If data sources change, update `storage-map.yaml` and `data-dictionary.md` first
 
 3. **Re-implement (Phase 2):**
-   - Update code in `uif-automations-library/test/{task_id}/`
+   - Update code in `Test/{task_id}/`
    - Follow 4-Step Protocol again to ensure changes align with storage registry
    - Test changes in test environment
 
@@ -173,8 +173,8 @@ An improved automation that remains synchronized with business needs and framewo
 
 1. **Copy to Production:**
    - Manually copy entire task folder from:
-     - Source: `uif-automations-library/test/{task_id}/`
-     - Destination: `uif-automations-library/production/{task_id}/`
+     - Source: `Test/{task_id}/`
+     - Destination: `Production/{task_id}/` (paths relative to automations library root)
    - Ensure all files are copied:
      - `task-definition.md`
      - `manifest.yaml`
@@ -183,7 +183,7 @@ An improved automation that remains synchronized with business needs and framewo
      - Any configuration files
 
 2. **Update Status:**
-   - Open `uif-automations-library/production/{task_id}/task-definition.md`
+   - Open `Production/{task_id}/task-definition.md` (relative to automations library root)
    - Set STATUS to `ACTIVE`
    - Verify VERSION is correct
 
@@ -201,10 +201,10 @@ An improved automation that remains synchronized with business needs and framewo
        trigger: {EVENT | SCHEDULE | MANUAL}
        environment: production
        registered_at: "{ISO-8601 timestamp}"
-       location: "../uif-automations-library/production/{task_id}"
+       location: "Production/{task_id}"  # relative to automations library root
        shared_dependencies:
          - name: "{shared_lib_name}"
-           folder: "clients/{shared_lib_folder}"  # relative to uif-automations-library/shared; folder name may include version, e.g. clients/{shared_lib_folder}-v1
+           folder: "clients/{shared_lib_folder}"  # relative to shared/; folder name may include version, e.g. clients/{shared_lib_folder}-v1
        storage_dependencies:
          - storage_id: {storage_id}
            access: [read, write]

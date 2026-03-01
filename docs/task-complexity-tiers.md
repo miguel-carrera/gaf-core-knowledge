@@ -5,7 +5,7 @@ Every automation is classified as **SIMPLE** (Tier 1), **MID_COMPLEX**, or **COM
 | Tier | Definition | Examples |
 |------|-------------|----------|
 | **SIMPLE** (Tier 1) | Single trigger → Single action. Direct, linear relationship between a single data point and a single action. Minimal logic and no data transformation. | Sending a Slack notification to a warehouse manager when a specific SKU falls below a "low stock" threshold in the USoT; Daily inventory restock alerts. |
-| **MID_COMPLEX** | Multi-source reference → Data transformation/Synthesis → Output. Requires the AI to "think," synthesize, or transform existing data from the Unified Source of Truth before performing an action. | Generating SEO-optimized product listings by synthesizing technical spec sheets, category rules, and brand voice guidelines stored in the uif-core-knowledge repo; Report generation from USoT. |
+| **MID_COMPLEX** | Multi-source reference → Data transformation/Synthesis → Output. Requires the AI to "think," synthesize, or transform existing data from the Unified Source of Truth before performing an action. | Generating SEO-optimized product listings by synthesizing technical spec sheets, category rules, and brand voice guidelines stored in the core-knowledge repository; Report generation from USoT. |
 | **COMPLEX** (Tier 3) | Dynamic logic → Multi-system orchestration → Conditional outcomes. High-stakes tasks involving autonomous decision-making across multiple systems and logic branches. | An autonomous customer service agent that verifies a customer's loyalty status, cross-references real-time stock levels, and applies a dynamic, one-time discount code based on internal profitability rules; End-to-end return processing. |
 
 ---

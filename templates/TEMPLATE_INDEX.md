@@ -33,7 +33,7 @@ This index provides the routing logic for the Unified Intelligence Framework (UI
 
 ### 📖 [automation-doc-template.md](./automation-doc-template.md)
 - **INTENT**: Permanent Technical Record.
-- **CONTEXT**: Lives in the `uif-automations-library` repo alongside the code.
+- **CONTEXT**: Lives in the automations library (alongside the code) at `Test/{task_id}/` or `Production/{task_id}/`.
 - **MANDATORY_FIELDS**: `LOGIC_FLOW`, `STORAGE_DEPENDENCIES`.
 
 ### 🤝 [agent-handoff-template.md](./agent-handoff-template.md)

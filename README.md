@@ -1,12 +1,12 @@
-# uif-core-knowledge
+# Core Knowledge
 
 **The Brain (Control Plane) of the Unified Intelligence Framework (UIF).**
 
 This repository is the **Control Plane** of UIF—the "Brain" that contains no execution logic (code), but instead houses the "Laws" and "Maps" that define how the entire automation ecosystem must behave. It acts as the **Unified Source of Truth (USoT)**.
 
-This is a **template** repository for the core-knowledge of a real project. Copy it (or use it as a submodule), then replace the example storage nodes, schemas, and placeholders with your project's actual definitions. The rules, schemas, and system instructions here define *how* every automation and AI agent must use data and *where* it lives. It does not contain executable code—only definitions and prompts.
+This is a **template** repository for the core-knowledge of a real project. Copy it (or use it as a submodule), then replace the example storage nodes, schemas, and placeholders with your project's actual definitions. The rules, schemas, and system instructions here define *how* every automation and AI agent must use data and *where* it lives. It does not contain executable code—only definitions and prompts. All paths in this repository are relative to the core-knowledge root (the folder containing `storage-registry/`, `task-registry/`, `schemas/`, `prompts/`, `templates/`, `docs/`). The folder name is project-specific.
 
-**Note:** uif-core-knowledge is used at *build time* when creating automations. At *run time*, uif-automations-library must be able to execute any automation without needing this repository.
+**Note:** Core-knowledge is used at *build time* when creating automations. At *run time*, the automations library (your project's folder containing Production/, Test/, shared/, logs/) must be able to execute any automation without needing this repository.
 
 ## The Brain Components
 

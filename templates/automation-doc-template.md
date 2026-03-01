@@ -5,7 +5,7 @@ RESPONSIBLE: [Name]
 STATUS: [Draft / Active / Testing]
 ---
 
-**TEMPLATE:** Copy into your automation folder in `uif-automations-library/test/{task_id}/` (for test) or `uif-automations-library/production/{task_id}/` (for production) and fill. Keep in sync with the task-definition and manifest.
+**TEMPLATE:** Copy into your automation folder in `Test/{task_id}/` (for test) or `Production/{task_id}/` (for production), relative to the automations library root, and fill. Keep in sync with the task-definition and manifest.
 
 # 🎯 OBJECTIVE
 [Describe WHY this task exists. What is the ultimate business goal or "North Star" for this automation?]

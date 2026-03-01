@@ -32,12 +32,12 @@ Before proceeding to Phase 2, you must have:
 ### Outputs (Artifacts Created)
 
 1. **Task Definition** (`task-definition.md`) — The "What"
-   - Location: `uif-automations-library/test/{task_id}/task-definition.md`
+   - Location: `Test/{task_id}/task-definition.md` (relative to automations library root)
    - Template: `templates/task-definition-template.md`
    - Contains: Metadata, Purpose, Data Integration, Execution Logic, Output Specification
 
 2. **Task Manifest** (`manifest.yaml`) — The "Technical Map"
-   - Location: `uif-automations-library/test/{task_id}/manifest.yaml`
+   - Location: `Test/{task_id}/manifest.yaml` (relative to automations library root)
    - Template: `templates/task-manifest-template.yaml`
    - Contains: task_id, storage_dependencies, failure_protocol
 
@@ -52,7 +52,7 @@ For step-by-step instructions on mapping requirements to artifacts, see **[intak
 ### Phase 1 Checklist
 
 - [ ] Task requirements captured (all 7 sections from intake)
-- [ ] Task folder created in `uif-automations-library/test/{task_id}/`
+- [ ] Task folder created in `Test/{task_id}/` (relative to automations library root)
 - [ ] Task definition created and complete
 - [ ] Manifest created with all storage_dependencies declared
 - [ ] All data sources mapped to storage-map.yaml
@@ -82,7 +82,7 @@ During this phase, the developer or AI must follow the **4-Step Protocol** as th
 - **USoT Only:** The automation must rely solely on the Unified Source of Truth. No shadow data or local files.
 - **Schema Validation:** Before writing to any storage, validate payloads against `schemas/db-tables.sql` and `storage-registry/data-dictionary.md`.
 - **No Hardcoded Secrets:** All credentials must come from environment variables via `env-reference-test.md` or `env-reference-production.md`.
-- **Runtime Self-Contained:** The automation must run without uif-core-knowledge. Use core-knowledge at build time only. At runtime, use env vars for connections; do not import or read core-knowledge files.
+- **Runtime Self-Contained:** The automation must run without core-knowledge. Use core-knowledge at build time only. At runtime, use env vars for connections; do not import or read core-knowledge files.
 
 ### Automation Runtime and Language
 
@@ -94,12 +94,12 @@ Use the settings in `project-config.yaml`:
 
 ### Implementation Location
 
-All code is implemented in: `uif-automations-library/test/{task_id}/`
+All code is implemented in: `Test/{task_id}/` (relative to automations library root)
 
 ### Documentation Created During Build
 
 - **Automation Doc** (`automation-doc.md`)
-  - Location: `uif-automations-library/test/{task_id}/automation-doc.md`
+  - Location: `Test/{task_id}/automation-doc.md` (relative to automations library root)
   - Template: `templates/automation-doc-template.md`
   - Documents: Business logic, data lineage, failsafe & error handling, success criteria
 
@@ -203,7 +203,7 @@ An automation is only **"Deployment Ready"** once:
 
 ### Deployment Steps
 
-1. **Copy to Production:** Manually copy the entire task folder from `uif-automations-library/test/{task_id}/` to `uif-automations-library/production/{task_id}/`
+1. **Copy to Production:** Manually copy the entire task folder from `Test/{task_id}/` to `Production/{task_id}/` (paths relative to automations library root)
 2. **Update Status:** Set task-definition STATUS to `ACTIVE` in the production copy
 3. **Register Task:** Add entry to `task-registry/task-catalog.yaml` (Task Registry) with:
    - task_id, name, version

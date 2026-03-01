@@ -1,14 +1,14 @@
 # TEMPLATE: Central registry of all registered tasks/automations in the UIF ecosystem.
 # When you register a new task (after validation and deployment), add it here.
 # When you deprecate or remove a task, update its status or remove the entry.
-# Keep this catalog in sync with task-definition STATUS fields and manifests in uif-automations-library.
+# Keep this catalog in sync with task-definition STATUS fields and manifests in the automations library.
 version: "1.0"
 last_updated: "2026-01-01T00:00:00Z"
 description: "Global registry of all registered automation tasks deployed to production. Only tasks with STATUS=ACTIVE in production environment should be listed here. Tasks are developed and validated in test/ environment first."
 
 # Registered tasks
 # Each entry represents a task that has been validated and deployed to production.
-# task_id must match the folder name in uif-automations-library/production/ and the task_id in manifest.yaml.
+# task_id must match the folder name in Production/ and the task_id in manifest.yaml (paths relative to automations library root).
 # Tasks are developed in test/ environment first, then deployed to production/ after validation.
 registered_tasks:
   # Example task entry (replace with your actual registered tasks)
@@ -22,10 +22,10 @@ registered_tasks:
     trigger: SCHEDULE  # EVENT | SCHEDULE | MANUAL
     environment: production  # test | production
     registered_at: "2026-01-01T00:00:00Z"
-    location: "../uif-automations-library/production/inventory-sync"  # Relative path from uif-core-knowledge (production environment)
-    shared_dependencies:  # Shared library dependencies; folder names inside uif-automations-library/shared
+    location: "Production/inventory-sync"  # Relative to automations library root
+    shared_dependencies:  # Shared library dependencies; folder paths relative to shared/
       - name: "google-drive-client"
-        folder: "clients/google-drive"  # relative to uif-automations-library/shared; folder name may include version, e.g. clients/google-drive-v1
+        folder: "clients/google-drive"  # relative to shared/; folder name may include version, e.g. clients/google-drive-v1
       - name: "log-writer"
         folder: "clients/log-writer"
     storage_dependencies:  # Summary of storage nodes used

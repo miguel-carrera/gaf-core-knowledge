@@ -1,17 +1,17 @@
-# UIF core-knowledge scripts
+# Core-knowledge scripts
 
 Operational scripts for task registration, deployment, and publishing shared libraries. All paths are defined in **`config.js`** (notably `AUTOMATIONS_LIBRARY_PATH`).
 
-**Run from the `uif-core-knowledge` directory** (parent of `scripts/`), or ensure you invoke the scripts so that `config.js`’s `__dirname` remains inside `scripts/`.
+**Run from the core-knowledge root** (parent of `scripts/`), or ensure you invoke the scripts so that `config.js`’s `__dirname` remains inside `scripts/`.
 
 ## Configuration
 
 - **`config.js`** — Defines:
-  - `AUTOMATIONS_LIBRARY_PATH` — absolute path to `uif-automations-library` (sibling of uif-core-knowledge)
+  - `AUTOMATIONS_LIBRARY_PATH` — absolute path to the automations library (folder containing Production/, Test/, shared/, logs/). Set env var for your project; the folder name is project-specific. Optional: `AUTOMATIONS_LIBRARY_DIRNAME` for sibling folder name.
   - `TASK_CATALOG_PATH` — path to `task-registry/task-catalog.yaml`
   - `AUTOMATIONS_LIBRARY` — folder names: `TEST_DIR`, `PRODUCTION_DIR`, `SHARED_DIR`
 
-Change the automation-library location by adjusting the path in `config.js` (e.g. if the repo layout changes).
+Change the automations library location by setting `AUTOMATIONS_LIBRARY_PATH` or adjusting `config.js`.
 
 ## Scripts
 
@@ -66,4 +66,4 @@ node scripts/publish-library.js clients log-writer patch
 node scripts/publish-library.js clients google-drive
 ```
 
-Dev folder must already exist at `uif-automations-library/shared/<category>/<library_name>`.
+Dev folder must already exist at `shared/<category>/<library_name>` (relative to the automations library root).

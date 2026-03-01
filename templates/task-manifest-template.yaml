@@ -1,6 +1,6 @@
-# EXAMPLE: Task manifest for an automation in uif-automations-library
-# Copy and customize per task folder in test/ or production/ environment.
-# Location: uif-automations-library/test/{task_id}/manifest.yaml or uif-automations-library/production/{task_id}/manifest.yaml
+# EXAMPLE: Task manifest for an automation in the automations library
+# Copy and customize per task folder in Test/ or Production/ (paths relative to library root).
+# Location: Test/{task_id}/manifest.yaml or Production/{task_id}/manifest.yaml
 # storage_id values must match keys in storage-map.yaml.
 
 task_id: inventory-sync
@@ -24,7 +24,7 @@ storage_dependencies:
     access: [read, write]
 
 # Shared library clients this automation depends on.
-# Folder paths are relative to uif-automations-library/shared and may include version in the folder name
+# Folder paths are relative to shared/ and may include version in the folder name
 # (e.g. clients/google-drive-v1.x.x, clients/log-writer-v2.x.x).
 shared_dependencies:
   - name: google-drive-client

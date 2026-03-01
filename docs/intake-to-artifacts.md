@@ -1,6 +1,6 @@
 # Requirement Intake → UIF Artifacts
 
-**TEMPLATE:** This document maps the **Automation Requirements** intake (e.g. the 7-section "Task Owner Input" from UIF - Automation Requirements) to the artifacts in `uif-core-knowledge` and `uif-automations-library`. Use it when turning a new requirement into the correct templates and manifest. Customize section names or artifact paths if your project's intake differs.
+**TEMPLATE:** This document maps the **Automation Requirements** intake (e.g. the 7-section "Task Owner Input" from UIF - Automation Requirements) to the artifacts in core-knowledge and the automations library. Use it when turning a new requirement into the correct templates and manifest. All paths are relative to their respective roots (core-knowledge root; automations library root). Customize section names or artifact paths if your project's intake differs.
 
 > **📋 For the complete automation lifecycle:** See [3-phase-process.md](./3-phase-process.md) for comprehensive coverage of all three phases (Intake & Documentation, Implementation, Validation & Testing).
 
@@ -18,8 +18,8 @@
 
 | Intake section | Field / question | UIF artifact | Location |
 |----------------|------------------|--------------|----------|
-| **1. Identification** | Task Name, Task Owner, Complexity Tier | Task definition | `templates/task-definition-template.md` → `uif-automations-library/test/{task_id}/task-definition.md` (sections 1 METADATA, 2 PURPOSE) |
-| | | Manifest | `templates/task-manifest-template.yaml` → `uif-automations-library/test/{task_id}/manifest.yaml` (task_id, name, version) |
+| **1. Identification** | Task Name, Task Owner, Complexity Tier | Task definition | `templates/task-definition-template.md` → `Test/{task_id}/task-definition.md` (sections 1 METADATA, 2 PURPOSE) |
+| | | Manifest | `templates/task-manifest-template.yaml` → `Test/{task_id}/manifest.yaml` (task_id, name, version) |
 | **2. Purpose** | Objective of the task, business goal | Task definition | Section 2 (PURPOSE_AND_OBJECTIVE), SUCCESS_METRIC |
 | | | Automation doc | OBJECTIVE, KPI & IMPACT |
 | **3. Source of Truth** | Required data points, USoT location, verification rules | Task definition | Section 3 (DATA_INTEGRATION): STORAGE_ID, ENTITY, REQUIRED_FIELDS, DATA_INTEGRITY_CHECK |
@@ -50,15 +50,15 @@ Follow these steps to complete Phase 1 (Intake & Documentation):
    - Error Handling (Failure protocol)
    - Benchmarks (Success criteria)
 
-2. **Create task folder** — Create folder in **Test environment**: `uif-automations-library/test/{task_id}/`
+2. **Create task folder** — Create folder in **Test environment**: `Test/{task_id}/` (relative to automations library root)
 
-3. **Create task-definition** — At `uif-automations-library/test/{task_id}/task-definition.md`:
+3. **Create task-definition** — At `Test/{task_id}/task-definition.md`:
    - Use `templates/task-definition-template.md` as the template
    - Fill sections 1–5 from intake data
    - **Critical:** Set STORAGE_ID and ENTITY to match `storage-map.yaml` (for relational_db, entity name = table name)
    - Set STATUS to `DRAFT` (or `APPROVED` after sign-off; not ACTIVE until production deployment)
 
-4. **Create manifest** — At `uif-automations-library/test/{task_id}/manifest.yaml`:
+4. **Create manifest** — At `Test/{task_id}/manifest.yaml`:
    - Use `templates/task-manifest-template.yaml` as the template
    - Include: task_id, name, version
    - **Critical:** Declare all `storage_dependencies` (storage_id, entities, access) from USoT location
@@ -81,7 +81,7 @@ Follow these steps to complete Phase 1 (Intake & Documentation):
 Before proceeding to Phase 2 (Implementation), verify:
 
 - [ ] All 7 intake sections captured
-- [ ] Task folder created in `uif-automations-library/test/{task_id}/`
+- [ ] Task folder created in `Test/{task_id}/`
 - [ ] Task definition created (`task-definition.md`) with all 5 sections complete
 - [ ] Manifest created (`manifest.yaml`) with all storage_dependencies declared
 - [ ] All STORAGE_ID values match keys in `storage-map.yaml`

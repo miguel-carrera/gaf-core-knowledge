@@ -6,7 +6,7 @@ This document defines what a **shared library** is in the UIF automations librar
 
 ## Scope
 
-Shared libraries live under `uif-automations-library/shared/` (e.g. `shared/clients/`, `shared/utils/`). They are reused across automations (e.g. Google Drive client, log writer). Each library belongs to a **category** (e.g. `clients`) and is identified by a **library name** (e.g. `log-writer`, `google-drive`).
+Shared libraries live under `shared/` (relative to the automations library root; e.g. `shared/clients/`, `shared/utils/`). They are reused across automations (e.g. Google Drive client, log writer). Each library belongs to a **category** (e.g. `clients`) and is identified by a **library name** (e.g. `log-writer`, `google-drive`).
 
 ---
 
@@ -30,7 +30,7 @@ A library is **published** when it has at least one versioned folder following t
   - **Patch:** Backward-compatible fixes or small changes → `x.y.z`.
 - **Publishing:** The **development** folder (no version in the name) is the source for a new release. Publishing creates a **new** folder `<lib-name>_v<n.n.n>` by copying from the dev folder. The next version is computed by bumping (major, minor, or patch) from the **latest existing published version** for that library; if none exist, the first version is typically `1.0.0` (major from 0.0.0).
 
-Use the script `uif-core-knowledge/scripts/publish-library.js` to publish: it resolves the next version and copies the dev folder to the versioned folder. See `scripts/README.md` for usage.
+Use the script `scripts/publish-library.js` (in the core-knowledge root) to publish: it resolves the next version and copies the dev folder to the versioned folder. See `scripts/README.md` for usage.
 
 ---
 
@@ -48,5 +48,5 @@ This rule ensures reproducible builds, stable references in task manifests, and 
 
 ## References
 
-- **Publish script:** `uif-core-knowledge/scripts/publish-library.js` (and `scripts/README.md`).
-- **Automations library layout:** `uif-automations-library/README.md` (shared/ structure).
+- **Publish script:** `scripts/publish-library.js` (and `scripts/README.md` in the core-knowledge root).
+- **Automations library layout:** See the automations library README for the shared/ structure (paths relative to library root).

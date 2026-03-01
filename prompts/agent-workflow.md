@@ -14,7 +14,7 @@ You are an Agent operating within the Unified Intelligence Framework (UIF). Foll
 
 When the user asks you to **run the process**, **automate something**, or **implement a task**:
 
-1. **Do not** pick, assume, or invent a task. Do not choose an existing automation from `uif-automations-library` (e.g. `inventory-sync`) unless the user has explicitly named that task.
+1. **Do not** pick, assume, or invent a task. Do not choose an existing automation from the automations library (e.g. `inventory-sync`) unless the user has explicitly named that task.
 2. **Always gather task information first:**
    - **New automation:** Ask the user for all task details before implementing. Use the intake in `docs/intake-to-artifacts.md` and `templates/task-definition-template.md` as a guide: task name and owner, objective, inputs and outputs, data sources (USoT), triggers and logic, failure protocol, success criteria. Create the task-definition and manifest (Step 1). Only after you have this information, proceed to Build (Step 2).
    - **Existing automation:** If the user wants to run an existing automation, ask them to specify which task (e.g. task_id or folder name). You can reference `task-registry/task-catalog.yaml` to see available registered tasks, but do not run a random or example task without explicit user selection.
@@ -24,14 +24,14 @@ When the user asks you to **run the process**, **automate something**, or **impl
 
 ## Build vs. run: no runtime dependency on core-knowledge
 
-- **Build time**: Use uif-core-knowledge as the source of truth. Consult storage-map, data-dictionary, schemas, env-reference, and templates.
-- **Run time**: The uif-automations-library must run any automation **without needing uif-core-knowledge**. Each task must be self-contained for execution. Do not import, read, or reference uif-core-knowledge files at runtime. Use environment variables for all connection details; schema and storage knowledge must be baked into the code at build time.
+- **Build time**: Use core-knowledge (this repository) as the source of truth. Consult storage-map, data-dictionary, schemas, env-reference, and templates.
+- **Run time**: The automations library must run any automation **without needing core-knowledge**. Each task must be self-contained for execution. Do not import, read, or reference core-knowledge files at runtime. Use environment variables for all connection details; schema and storage knowledge must be baked into the code at build time.
 
 ---
 
 ## Automation runtime and language
 
-Before implementing automation code (Phase 2, Build), read `project-config.yaml` in uif-core-knowledge. Use:
+Before implementing automation code (Phase 2, Build), read `project-config.yaml` in the core-knowledge root. Use:
 
 - **`automation_runtime`** — Execution environment (e.g. `python`, `nodejs`). Determines package manager (pip vs npm), entry points (e.g. `package.json` vs `requirements.txt`), and file conventions.
 - **`automation_language`** — Script syntax (`python`, `javascript`, `typescript`). When runtime is `nodejs`, use `javascript` or `typescript`; when runtime is `python`, use `python`.
@@ -42,20 +42,20 @@ Before implementing automation code (Phase 2, Build), read `project-config.yaml`
 
 ## Ecosystem layout
 
-- **uif-core-knowledge** (this repo): Logic, schemas, storage registry, task registry, project config, and prompts. No executable code.
-- **uif-automations-library**: Execution. Sibling directory to this repo (same parent) or provided at runtime. **Root structure is fixed** — only these four folders are permitted at root:
+- **Core-knowledge** (this repo): Logic, schemas, storage registry, task registry, project config, and prompts. No executable code. The folder name is project-specific.
+- **Automations library**: Execution. Sibling directory to this repo (same parent) or path provided at runtime. The folder name is project-specific. **Root structure is fixed** — only these four folders are permitted at root:
   - **`Test/`**: Development and validation environment. Tasks are created and tested here first.
   - **`Production/`**: Production environment. Tasks are manually deployed here (by copying from `Test/`) after validation passes.
   - **`logs/`**: Local storage for automation run logs.
   - **`shared/`**: Shared utilities and clients used across automations; avoid duplicating code per task.
-  Each task lives in a folder (e.g. `Test/inventory-sync/` or `Production/inventory-sync/`) with its own `manifest.yaml` and `task-definition.md`. If the path is not given, assume `uif-automations-library` is at the same level as `uif-core-knowledge` (e.g. `../uif-automations-library` when you are in core-knowledge).
+  Each task lives in a folder (e.g. `Test/inventory-sync/` or `Production/inventory-sync/`) with its own `manifest.yaml` and `task-definition.md`. Paths are relative to the automations library root; do not assume a specific folder name for the library.
 
 ---
 
 ## 4-Step Protocol (every task)
 
 1. **Identify the Task**  
-   For registered tasks, check `task-registry/task-catalog.yaml` to find the task location and metadata. Then read the `manifest.yaml` and `task-definition.md` for the automation (in `uif-automations-library/{environment}/{task_id}/` where `{environment}` is `test` or `production`).  
+   For registered tasks, check `task-registry/task-catalog.yaml` to find the task location and metadata. The catalog's `location` is relative to the automations library root (e.g. `Production/{task_id}`). Then read the `manifest.yaml` and `task-definition.md` for the automation in that folder (e.g. `Test/{task_id}/` or `Production/{task_id}/`).  
    Example manifest structure: `templates/task-manifest-template.yaml`. Example task-definition structure: `templates/task-definition-template.md`.
 
 2. **Locate the Data**  
@@ -109,7 +109,7 @@ Select the template that matches the current phase and fill it according to its 
 
 ## Deployment
 
-**Deployment is a manual operation.** After a task passes validation in the `test/` environment, deployment consists of copying the entire task folder from `uif-automations-library/test/{task_id}/` to `uif-automations-library/production/{task_id}/`. Update the task-definition STATUS to ACTIVE in the production copy. The task's status in the Task Registry is then updated to ACTIVE via `task-registry/task-catalog.yaml`.
+**Deployment is a manual operation.** After a task passes validation in the Test environment, deployment consists of copying the entire task folder from `Test/{task_id}/` to `Production/{task_id}/` (paths relative to the automations library root). Update the task-definition STATUS to ACTIVE in the production copy. The task's status in the Task Registry is then updated to ACTIVE via `task-registry/task-catalog.yaml`.
 
 ---
 

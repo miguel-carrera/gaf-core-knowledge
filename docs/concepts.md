@@ -56,23 +56,23 @@ Agents and scripts must use the Knowledge Hub (this repo's storage-registry + sc
 
 **Modular Assembly** is the principle that complex systems should not be automated as a single, monolithic entity. Instead, complex tasks are decomposed into simple, individually validated modules that can be assembled together.
 
-- **Where it is expressed:** Complex tasks are broken down into their component parts, each implemented as a separate automation in `uif-automations-library`. The decomposition is documented in task-definitions, and complex workflows orchestrate multiple simple tasks. Task complexity tiers (SIMPLE, MID_COMPLEX, COMPLEX) in `docs/task-complexity-tiers.md` guide this decomposition.
+- **Where it is expressed:** Complex tasks are broken down into their component parts, each implemented as a separate automation in the automations library (folder containing Production/, Test/, shared/, logs/). The decomposition is documented in task-definitions, and complex workflows orchestrate multiple simple tasks. Task complexity tiers (SIMPLE, MID_COMPLEX, COMPLEX) in `docs/task-complexity-tiers.md` guide this decomposition.
 - **Agent rule:** When building a complex automation, first identify if it can be decomposed into simpler tasks. Each simple task should be built and validated independently using the 4-step protocol. Only after individual modules are validated should they be orchestrated into a complex workflow. Never attempt to build a complex, multi-step automation as a single unit without first validating its component parts.
 
 ---
 
 ## Declarative Governance
 
-**Declarative Governance** ensures that business rules are stored centrally in "The Brain" (uif-core-knowledge) and automatically flow down to all automations ("Hands"). This creates a single source of truth for rules, schemas, and data definitions.
+**Declarative Governance** ensures that business rules are stored centrally in "The Brain" (core-knowledge) and automatically flow down to all automations ("Hands"). This creates a single source of truth for rules, schemas, and data definitions.
 
-- **Where it is expressed:** All rules, schemas, and data definitions live in **uif-core-knowledge** (storage-registry, schemas, data-dictionary). When these are updated, all automations automatically inherit the changes without requiring code modifications. The Brain components (Storage Map, Data Dictionary, Schema Registry) are the authoritative sources.
-- **Agent rule:** Always reference the Brain (uif-core-knowledge) as the authoritative source for rules, schemas, and data definitions. Never hard-code business logic or data structures that should be defined in the Brain. When a schema or rule changes in the Brain, all automations must immediately follow the new definition. If you need to change a business rule or data structure, update it in the Brain first, not in individual automation scripts.
+- **Where it is expressed:** All rules, schemas, and data definitions live in **core-knowledge** (storage-registry, schemas, data-dictionary). When these are updated, all automations automatically inherit the changes without requiring code modifications. The Brain components (Storage Map, Data Dictionary, Schema Registry) are the authoritative sources.
+- **Agent rule:** Always reference the Brain (core-knowledge) as the authoritative source for rules, schemas, and data definitions. Never hard-code business logic or data structures that should be defined in the Brain. When a schema or rule changes in the Brain, all automations must immediately follow the new definition. If you need to change a business rule or data structure, update it in the Brain first, not in individual automation scripts.
 
 ---
 
 ## Shared Libraries (Published and Immutable)
 
-**Shared libraries** in `uif-automations-library/shared/` (e.g. clients, utilities) can be in **development** (folder name = `<lib-name>`) or **published** (folder name = `<lib-name>_v<n.n.n>` with major.minor.patch). Only the development folder is changed; publishing creates a new versioned folder by copying from it.
+**Shared libraries** in `shared/` (relative to the automations library root; e.g. clients, utilities) can be in **development** (folder name = `<lib-name>`) or **published** (folder name = `<lib-name>_v<n.n.n>` with major.minor.patch). Only the development folder is changed; publishing creates a new versioned folder by copying from it.
 
 - **Published libraries are immutable.** Once a versioned folder exists (e.g. `log-writer_v1.0.0`), it must never be modified, overwritten, or "re-released." Fixes or changes require publishing a new version (e.g. patch bump to `1.0.1`).
 - **Where it is expressed:** Full definition, version rules, and immutability are in [shared-libraries.md](./shared-libraries.md). The publish script is `scripts/publish-library.js`.

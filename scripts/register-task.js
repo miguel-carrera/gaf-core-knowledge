@@ -14,7 +14,8 @@ const {
   AUTOMATIONS_LIBRARY,
 } = require('./config.js');
 
-const LOCATION_PREFIX = `../uif-automations-library/${AUTOMATIONS_LIBRARY.PRODUCTION_DIR}`;
+/** Location in task catalog is relative to automations library root (e.g. Production/{task_id}) */
+const LOCATION_PREFIX = AUTOMATIONS_LIBRARY.PRODUCTION_DIR;
 
 const ALL_FIELDS = [
   'task_id',
@@ -89,7 +90,7 @@ function validatePayloadFields(payload) {
 
 function buildEntry(payload) {
   const taskId = payload.task_id;
-  const location = payload.location || `${LOCATION_PREFIX}/${taskId}`;
+  const location = payload.location || `${LOCATION_PREFIX}/${taskId}`.replace(/\\/g, '/');
   const registeredAt = payload.registered_at || new Date().toISOString();
 
   return {
@@ -118,7 +119,7 @@ function mergeIntoEntry(existing, payload) {
     }
   }
   merged.task_id = existing.task_id;
-  if (merged.location === undefined) merged.location = existing.location || `${LOCATION_PREFIX}/${existing.task_id}`;
+  if (merged.location === undefined) merged.location = existing.location || `${LOCATION_PREFIX}/${existing.task_id}`.replace(/\\/g, '/');
   return merged;
 }
 

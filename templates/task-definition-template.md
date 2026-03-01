@@ -1,6 +1,6 @@
 # [TASK_ID]: [TASK_NAME]
 
-**TEMPLATE:** Copy this template into `uif-automations-library/test/{task_id}/task-definition.md` (for test environment) or `uif-automations-library/production/{task_id}/task-definition.md` (for production) and fill for each new task. Map STORAGE_ID and ENTITY to your project’s `storage-map.yaml` and `data-dictionary.md`.
+**TEMPLATE:** Copy this template into `Test/{task_id}/task-definition.md` (for test) or `Production/{task_id}/task-definition.md` (for production), relative to the automations library root and fill for each new task. Map STORAGE_ID and ENTITY to your project’s `storage-map.yaml` and `data-dictionary.md`.
 
 ## 1. METADATA
 - **OWNER**: [Name/Department]
@@ -31,7 +31,7 @@
 - **TRIGGER**: [EVENT | SCHEDULE | MANUAL]
 - **LOGIC_STEPS**:
   1. [Action 1: e.g., FETCH data from PRIMARY_SOURCE]
-  2. [Action 2: e.g., VALIDATE schema against uif-core-knowledge]
+  2. [Action 2: e.g., VALIDATE schema against core-knowledge]
   3. [Action 3: e.g., TRANSFORM data using GPT-4o]
 - **HARD_CONSTRAINTS**:
   - [CONSTRAINT_1: e.g., 'Do not modify historical records']
