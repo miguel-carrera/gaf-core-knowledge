@@ -6,6 +6,7 @@
 - **OWNER**: [Name/Department]
 - **COMPLEXITY_TIER**: [SIMPLE | MID_COMPLEX | COMPLEX]
 - **STATUS**: [DRAFT | APPROVED | IN_DEVELOPMENT | ACTIVE | DEPRECATED]
+- **EFFORT_TIME**: [Estimated human time the task currently consumes, e.g., '30 min per run' or '3 hrs/week']
 - **VERSION**: 1.0
 
 ---
@@ -16,7 +17,15 @@
 
 ---
 
-## 3. DATA_INTEGRATION (SOURCE_OF_TRUTH)
+## 3. KPI_AND_IMPACT
+| Metric          | Baseline (Before)      | Target (After)        |
+| :-------------- | :--------------------- | :-------------------- |
+| **Process Time** | [e.g., 2 hours/day]    | [e.g., 5 mins/day]    |
+| **Accuracy/Cost** | [Current state]        | [Expected state]      |
+
+---
+
+## 4. DATA_INTEGRATION (SOURCE_OF_TRUTH)
 > **Instruction for Agent**: Map these to `storage-map.yaml` and `data-dictionary.md`.
 
 - **PRIMARY_SOURCE**: 
@@ -27,7 +36,7 @@
 
 ---
 
-## 4. EXECUTION_LOGIC
+## 5. EXECUTION_LOGIC
 - **TRIGGER**: [EVENT | SCHEDULE | MANUAL]
 - **LOGIC_STEPS**:
   1. [Action 1: e.g., FETCH data from PRIMARY_SOURCE]
@@ -39,7 +48,7 @@
 
 ---
 
-## 5. OUTPUT_SPECIFICATION
+## 6. OUTPUT_SPECIFICATION
 - **DESTINATION_STORAGE_ID**: [e.g., object_store]
 - **DESTINATION_ENTITY**: [e.g., reports_bucket]
 - **OUTPUT_FORMAT**: 

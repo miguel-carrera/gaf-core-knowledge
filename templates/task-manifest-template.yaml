@@ -6,6 +6,7 @@
 task_id: inventory-sync
 name: "Inventory Sync from Google Drive"
 version: "1.0.0"
+effort_time: "30 min per run" # Estimated human time this task currently consumes
 
 # Storage nodes this automation reads from or writes to.
 # Look up each storage_id in storage-registry/storage-map.yaml for connection details.
