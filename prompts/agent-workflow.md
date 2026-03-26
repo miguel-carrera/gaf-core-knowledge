@@ -48,7 +48,7 @@ Before implementing automation code (Phase 2, Build), read `project-config.yaml`
   - **`Production/`**: Production environment. Tasks are manually deployed here (by copying from `Test/`) after validation passes.
   - **`logs/`**: Local storage for automation run logs.
   - **`shared/`**: Shared utilities and clients used across automations; avoid duplicating code per task.
-  Each task lives in a folder (e.g. `Test/inventory-sync/` or `Production/inventory-sync/`) with its own `manifest.yaml` and `task-definition.md`. Paths are relative to the automations library root; do not assume a specific folder name for the library.
+  Each task lives in a folder (e.g. `Test/inventory-sync/` or `Production/inventory-sync/`) with its own `manifest.yaml` and `task-definition.md`. Node task layout convention: `run.js` is the required task entrypoint/orchestrator and internal modules/subtasks live in `scripts/` and are invoked by `run.js`. Paths are relative to the automations library root; do not assume a specific folder name for the library.
 
 ---
 

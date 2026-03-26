@@ -70,6 +70,7 @@ Follow the **3-Phase Process** (see [3-phase-process.md](./3-phase-process.md) f
 2. **Check project config:** Read `project-config.yaml` for `automation_runtime` (e.g. python, nodejs) and `automation_language` (e.g. python, javascript, typescript). Use these when implementing unless the user explicitly requests otherwise for this task.
 3. Implement automation code in test folder
    - For MID_COMPLEX and COMPLEX tasks, implement all internal simple sub-task modules that belong to the same `task_id` inside this single folder (as separate files/functions). Do **not** create additional `test/{sub_task_id}/` folders or new Task Registry entries for these internal simple sub-task modules unless they are meant to be reused as standalone tasks across multiple workflows.
+   - Standard Node runtime layout is required per task folder: use `run.js` as the orchestrator entrypoint and place internal modules/subtasks under `scripts/` (invoked from `run.js`).
    - Environment selection (`test` vs `production`) must **not** be passed as a runtime parameter (e.g., CLI flag). Automations must derive the environment exclusively from the folder structure in the Automation Library: `Test/{task_id}` implies `test`, and `Production/{task_id}` implies `production`. Use this inferred environment for storage connections and logging.
 4. Create `automation-doc.md` using `templates/automation-doc-template.md`
 5. Test in test environment
@@ -263,7 +264,8 @@ The task's status in the **Task Registry** is updated to **ACTIVE**, signaling i
      - **MANUAL:** Execute on demand
 
 3. **Execute the Automation:**
-   - Trigger the automation script/agent according to its trigger type (EVENT, SCHEDULE, or MANUAL)
+   - Trigger `run.js` according to its trigger type (EVENT, SCHEDULE, or MANUAL)
+   - `run.js` orchestrates internal modules/subtasks located under `scripts/`
    - Monitor execution for errors
 
 4. **Log the Run:**

@@ -35,6 +35,7 @@ From there, use the **storage-registry** (storage-map, data-dictionary, env-refe
 
 - **The 5 operational workflows:** [docs/operational-workflows.md](./docs/operational-workflows.md) — Step-by-step guide for Register, Automate, Improve, Deploy, and Run workflows
 - **The 3-phase automation lifecycle:** [docs/3-phase-process.md](./docs/3-phase-process.md) — Complete guide to Phase 1 (Intake & Documentation), Phase 2 (Implementation), and Phase 3 (Validation & Testing)
+- **Node task runtime layout:** Per-task entrypoint is `run.js`; internal task modules/subtasks live in `scripts/` and are orchestrated by `run.js`
 - **Concepts and terminology:** [docs/concepts.md](./docs/concepts.md) — Framework concepts (also foundational for agents; contains agent rules)
 - **Task complexity tiers:** [docs/task-complexity-tiers.md](./docs/task-complexity-tiers.md) — SIMPLE, MID_COMPLEX, COMPLEX classifications
 - **How requirement intake maps to artifacts:** [docs/intake-to-artifacts.md](./docs/intake-to-artifacts.md) — Detailed Phase 1 guide for mapping requirements to UIF artifacts
