@@ -1,10 +1,10 @@
-# TEMPLATE: Project-level configuration for the UIF ecosystem.
+# TEMPLATE: Project-level configuration for the GAF ecosystem.
 # Copy and customize for your project. This file is read during initial setup and by agents when building automations.
 #
 # When creating new automations, agents use these settings to ensure consistency across the automation library.
 
 version: "1.0"
-description: "UIF project configuration — defines defaults for automations and agent behavior."
+description: "GAF project configuration — defines defaults for automations and agent behavior."
 
 # Preferred runtime for automation scripts.
 # Determines package manager and file conventions (e.g. package.json + npm vs requirements.txt + pip).

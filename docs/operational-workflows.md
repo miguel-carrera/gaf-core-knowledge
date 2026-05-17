@@ -1,6 +1,6 @@
 # The 5 Operational Workflows
 
-The Unified Intelligence Framework operates through five distinct operational workflows that govern the entire lifecycle of an automation, from initial registration to execution. Each workflow has clear step-by-step procedures.
+The Gitarius Automation Framework operates through five distinct operational workflows that govern the entire lifecycle of an automation, from initial registration to execution. Each workflow has clear step-by-step procedures.
 
 > **📋 Related Documentation:**
 > - **3-Phase Process:** See [3-phase-process.md](./3-phase-process.md) for the detailed development lifecycle (Phase 1, 2, 3)
@@ -48,7 +48,7 @@ For detailed mapping of requirements to artifacts, see [intake-to-artifacts.md](
 
 ## 2. Automate a Task (The Implementation)
 
-**Purpose:** Transform a registered task into a functional UIF-compliant automation using the 3-Phase Process.
+**Purpose:** Transform a registered task into a functional GAF-compliant automation using the 3-Phase Process.
 
 ### Step-by-Step Process
 

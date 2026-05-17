@@ -3,7 +3,7 @@
 # Example aliases (PrimarySQL, MediaVault, etc.) and table names (inventory) are placeholders—replace with your project's.
 version: "1.0"
 environment: production
-description: "Global registry of storage locations for the UIF ecosystem."
+description: "Global registry of storage locations for the GAF ecosystem."
 
 # Customize: add/remove nodes; set your real env var names, tables, index, and bucket names.
 storage_nodes:
@@ -28,7 +28,7 @@ storage_nodes:
     type: "pinecone"
     access_method: "VECTOR_API"
     purpose: "Embeddings for RAG, documentation search, and product matching."
-    index_name: "uif-knowledge-base"
+    index_name: "gaf-knowledge-base"
     dimension: 1536
 
   cache_layer:

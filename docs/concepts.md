@@ -1,6 +1,6 @@
-# UIF Concepts
+# GAF Concepts
 
-Definitions of core terms used across the Unified Intelligence Framework. Agents and automations must align with these concepts. This repo is the **template** that instantiates them (storage-registry, schemas, prompts); customize those artifacts for your project while keeping the concepts consistent.
+Definitions of core terms used across the Gitarius Automation Framework. Agents and automations must align with these concepts. This repo is the **template** that instantiates them (storage-registry, schemas, prompts); customize those artifacts for your project while keeping the concepts consistent.
 
 ---
 
@@ -15,7 +15,7 @@ The **Unified Source of Truth** is the set of verified, authoritative data that 
 
 ## Knowledge Hub
 
-The **Knowledge Hub** is the single reference point for *how* to access and interpret data. In UIF it is implemented by:
+The **Knowledge Hub** is the single reference point for *how* to access and interpret data. In GAF it is implemented by:
 
 - **storage-registry/** — `storage-map.yaml` (where data lives, how to connect), `data-dictionary.md` (what fields mean), `env-reference-test.md` and `env-reference-production.md` (required env vars per environment).
 - **schemas/** — Technical definitions (SQL, vector metadata, cache patterns, allowed values).

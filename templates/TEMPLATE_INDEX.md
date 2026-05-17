@@ -1,9 +1,9 @@
-# 🗂️ TEMPLATE_INDEX: UIF_GOVERNANCE_PROTOCOL
+# 🗂️ TEMPLATE_INDEX: GAF_GOVERNANCE_PROTOCOL
 
 **TEMPLATE:** This index is part of the core-knowledge template. Use it to route documentation by lifecycle phase; keep it if you add project-specific templates.
 
 ## 1. SCOPE_AND_PURPOSE
-This index provides the routing logic for the Unified Intelligence Framework (UIF) lifecycle. Agents must reference this index to select the correct documentation format for each phase of an automation's life.
+This index provides the routing logic for the Gitarius Automation Framework (GAF) lifecycle. Agents must reference this index to select the correct documentation format for each phase of an automation's life.
 
 ---
 

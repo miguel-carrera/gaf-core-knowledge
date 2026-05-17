@@ -1,6 +1,6 @@
-# Requirement Intake → UIF Artifacts
+# Requirement Intake → GAF Artifacts
 
-**TEMPLATE:** This document maps the **Automation Requirements** intake (e.g. the 7-section "Task Owner Input" from UIF - Automation Requirements) to the artifacts in core-knowledge and the automations library. Use it when turning a new requirement into the correct templates and manifest. All paths are relative to their respective roots (core-knowledge root; automations library root). Customize section names or artifact paths if your project's intake differs.
+**TEMPLATE:** This document maps the **Automation Requirements** intake (e.g. the 7-section "Task Owner Input" from GAF - Automation Requirements) to the artifacts in core-knowledge and the automations library. Use it when turning a new requirement into the correct templates and manifest. All paths are relative to their respective roots (core-knowledge root; automations library root). Customize section names or artifact paths if your project's intake differs.
 
 > **📋 For the complete automation lifecycle:** See [3-phase-process.md](./3-phase-process.md) for comprehensive coverage of all three phases (Intake & Documentation, Implementation, Validation & Testing).
 
@@ -16,7 +16,7 @@
 
 ## Mapping table
 
-| Intake section | Field / question | UIF artifact | Location |
+| Intake section | Field / question | GAF artifact | Location |
 |----------------|------------------|--------------|----------|
 | **1. Identification** | Task Name, Task Owner, Complexity Tier | Task definition | `templates/task-definition-template.md` → `Test/{task_id}/task-definition.md` (sections 1 METADATA, 2 PURPOSE) |
 | | | Manifest | `templates/task-manifest-template.yaml` → `Test/{task_id}/manifest.yaml` (task_id, name, version) |

@@ -1,4 +1,4 @@
-# TEMPLATE: Central registry of all registered tasks/automations in the UIF ecosystem.
+# TEMPLATE: Central registry of all registered tasks/automations in the GAF ecosystem.
 # When you register a new task (after validation and deployment), add it here.
 # When you deprecate or remove a task, update its status or remove the entry.
 # Keep this catalog in sync with task-definition STATUS fields and manifests in the automations library.

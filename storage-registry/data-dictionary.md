@@ -1,4 +1,4 @@
-# UIF Data Dictionary
+# GAF Data Dictionary
 
 **TEMPLATE:** Replace the example entities and columns below with your actual data sources and field definitions. Use with `storage-map.yaml`: the map identifies which storage to use and how to connect; this document describes what the data in each store means. Table DDL is in `schemas/db-tables.sql` for migrations and tooling.
 

@@ -1,8 +1,8 @@
 # Core Knowledge
 
-**The Brain (Control Plane) of the Unified Intelligence Framework (UIF).**
+**The Brain (Control Plane) of the Gitarius Automation Framework (GAF).**
 
-This repository is the **Control Plane** of UIF—the "Brain" that contains no execution logic (code), but instead houses the "Laws" and "Maps" that define how the entire automation ecosystem must behave. It acts as the **Unified Source of Truth (USoT)**.
+This repository is the **Control Plane** of GAF—the "Brain" that contains no execution logic (code), but instead houses the "Laws" and "Maps" that define how the entire automation ecosystem must behave. It acts as the **Unified Source of Truth (USoT)**.
 
 This is a **template** repository for the core-knowledge of a real project. Copy it (or use it as a submodule), then replace the example storage nodes, schemas, and placeholders with your project's actual definitions. The rules, schemas, and system instructions here define *how* every automation and AI agent must use data and *where* it lives. It does not contain executable code—only definitions and prompts. All paths in this repository are relative to the core-knowledge root (the folder containing `storage-registry/`, `task-registry/`, `schemas/`, `prompts/`, `templates/`, `docs/`). The folder name is project-specific.
 
@@ -38,7 +38,7 @@ From there, use the **storage-registry** (storage-map, data-dictionary, env-refe
 - **Node task runtime layout:** Per-task entrypoint is `run.js`; internal task modules/subtasks live in `scripts/` and are orchestrated by `run.js`
 - **Concepts and terminology:** [docs/concepts.md](./docs/concepts.md) — Framework concepts (also foundational for agents; contains agent rules)
 - **Task complexity tiers:** [docs/task-complexity-tiers.md](./docs/task-complexity-tiers.md) — SIMPLE, MID_COMPLEX, COMPLEX classifications
-- **How requirement intake maps to artifacts:** [docs/intake-to-artifacts.md](./docs/intake-to-artifacts.md) — Detailed Phase 1 guide for mapping requirements to UIF artifacts
+- **How requirement intake maps to artifacts:** [docs/intake-to-artifacts.md](./docs/intake-to-artifacts.md) — Detailed Phase 1 guide for mapping requirements to GAF artifacts
 - **Templates:** [templates/TEMPLATE_INDEX.md](./templates/TEMPLATE_INDEX.md) — Documentation templates for each lifecycle phase
 - **Registered tasks catalog:** [task-registry/task-catalog.yaml](./task-registry/task-catalog.yaml) — Central registry of tasks; production tasks have STATUS=ACTIVE (see `schemas/allowed-values.md` for full status lifecycle)
 - **Required environment variables:** [storage-registry/env-reference-test.md](./storage-registry/env-reference-test.md) (test) | [storage-registry/env-reference-production.md](./storage-registry/env-reference-production.md) (production)

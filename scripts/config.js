@@ -13,7 +13,7 @@ const CORE_KNOWLEDGE_ROOT = path.resolve(__dirname, '..');
  * Set AUTOMATIONS_LIBRARY_PATH for your project; the folder name is project-specific.
  * Optional: set AUTOMATIONS_LIBRARY_DIRNAME for sibling folder name (default used only for template layout).
  */
-const AUTOMATIONS_LIBRARY_PATH = process.env.AUTOMATIONS_LIBRARY_PATH || path.resolve(CORE_KNOWLEDGE_ROOT, '..', process.env.AUTOMATIONS_LIBRARY_DIRNAME || 'uif-automations-library');
+const AUTOMATIONS_LIBRARY_PATH = process.env.AUTOMATIONS_LIBRARY_PATH || path.resolve(CORE_KNOWLEDGE_ROOT, '..', process.env.AUTOMATIONS_LIBRARY_DIRNAME || 'gaf-automations-library');
 
 /** Path to the task catalog YAML (task-registry) */
 const TASK_CATALOG_PATH = path.join(CORE_KNOWLEDGE_ROOT, 'task-registry', 'task-catalog.yaml');

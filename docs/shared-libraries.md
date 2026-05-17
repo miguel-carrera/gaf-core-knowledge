@@ -1,6 +1,6 @@
 # Shared Libraries (Definition and Versioning)
 
-This document defines what a **shared library** is in the UIF automations library, how **published** libraries are named and versioned, and the rule that **published libraries are immutable**.
+This document defines what a **shared library** is in the GAF automations library, how **published** libraries are named and versioned, and the rule that **published libraries are immutable**.
 
 ---
 
