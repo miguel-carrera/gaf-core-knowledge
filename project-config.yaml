@@ -9,11 +9,11 @@ description: "GAF project configuration — defines defaults for automations and
 # Preferred runtime for automation scripts.
 # Determines package manager and file conventions (e.g. package.json + npm vs requirements.txt + pip).
 # Supported values: python, nodejs
-automation_runtime: python
+automation_runtime: nodejs
 
 # Preferred language for automation scripts.
 # Used when implementing new automations in Phase 2 (Build).
 # - When runtime=python: use python
 # - When runtime=nodejs: use javascript or typescript
 # Supported values: python, javascript, typescript
-automation_language: python
+automation_language: typescript

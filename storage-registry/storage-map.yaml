@@ -1,6 +1,6 @@
 # TEMPLATE: Customize storage nodes, aliases, and env vars for your environment.
-# When you add/remove nodes or change table lists, bump version and update data-dictionary.md + schemas/.
-# Example aliases (PrimarySQL, MediaVault, etc.) and table names (inventory) are placeholders—replace with your project's.
+# When you add/remove nodes or change table lists, use scripts/register-storage-node.js; bump version; update data-dictionary.yaml + schemas/ via scripts.
+# Example aliases (PrimarySQL, MediaVault, etc.) are placeholders—replace with your project's tables via register-storage-node.js.
 version: "1.0"
 environment: production
 description: "Global registry of storage locations for the GAF ecosystem."
@@ -11,9 +11,9 @@ storage_nodes:
     alias: "PrimarySQL"
     type: "postgresql"
     access_method: "SQL_CLIENT"
-    purpose: "Transactional records and inventory levels. (Automation logs are file-based; see data-dictionary §2.)"
+    purpose: "Transactional records. (Automation logs are file-based; see data-dictionary.yaml file_log entities.)"
     host_env_var: "DB_HOST"
-    tables: [inventory]
+    tables: []
 
   object_store:
     alias: "MediaVault"

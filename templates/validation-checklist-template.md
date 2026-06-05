@@ -9,7 +9,7 @@
 
 ## 1. ARCHITECTURAL_ALIGNMENT
 - [ ] **STORAGE_REGISTRY**: Does the code use `storage-map.yaml` (PASS/FAIL)
-- [ ] **SCHEMA_COMPLIANCE**: Does the output match `schemas/db-tables.sql` or the schemas in `storage-registry/data-dictionary.md` (vector config, cache patterns) (PASS/FAIL)
+- [ ] **SCHEMA_COMPLIANCE**: Does the output match `schemas/db-tables.sql` and entity definitions in `storage-registry/data-dictionary.yaml` (PASS/FAIL)
 
 ## 2. SECURITY_CHECK
 - [ ] **SECRETS**: Are all keys using `env_vars`? (No hardcoded keys found)

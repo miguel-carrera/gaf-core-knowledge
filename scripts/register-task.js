@@ -11,11 +11,66 @@ const fs = require('fs');
 const YAML = require('yaml');
 const {
   TASK_CATALOG_PATH,
+  AUTOMATIONS_LIBRARY_PATH,
   AUTOMATIONS_LIBRARY,
 } = require('./config.js');
 
-/** Location in task catalog is relative to automations library root (e.g. Production/{task_id}) */
-const LOCATION_PREFIX = AUTOMATIONS_LIBRARY.PRODUCTION_DIR;
+const { TEST_DIR, PRODUCTION_DIR } = AUTOMATIONS_LIBRARY;
+
+/** Statuses where task code lives under Test/ until deploy-task.js promotes to Production/. */
+const TEST_LIFECYCLE_STATUSES = new Set(['DRAFT', 'IN_DEVELOPMENT', 'APPROVED']);
+
+function formatLocation(prefix, taskId) {
+  return `${prefix}/${taskId}`.replace(/\\/g, '/');
+}
+
+/** Default catalog location from environment (test -> Test/, production -> Production/). */
+function defaultLocation(taskId, environment) {
+  const env = String(environment || 'test').trim().toLowerCase();
+  const prefix = env === 'production' ? PRODUCTION_DIR : TEST_DIR;
+  return formatLocation(prefix, taskId);
+}
+
+/** When only one task folder exists on disk, use it as the catalog location. */
+function detectLocationFromFilesystem(taskId) {
+  const testPath = path.join(AUTOMATIONS_LIBRARY_PATH, TEST_DIR, taskId);
+  const prodPath = path.join(AUTOMATIONS_LIBRARY_PATH, PRODUCTION_DIR, taskId);
+  const inTest = fs.existsSync(testPath);
+  const inProd = fs.existsSync(prodPath);
+  if (inTest && !inProd) return formatLocation(TEST_DIR, taskId);
+  if (inProd && !inTest) return formatLocation(PRODUCTION_DIR, taskId);
+  return null;
+}
+
+function resolveLocation(taskId, payload, existing) {
+  if (payload.location !== undefined && payload.location !== null) {
+    return String(payload.location).replace(/\\/g, '/');
+  }
+
+  const status = payload.status !== undefined ? payload.status : existing?.status;
+  const environment = payload.environment !== undefined ? payload.environment : existing?.environment;
+
+  // Pre-deploy lifecycle: always catalog Test/ regardless of environment field.
+  if (status && TEST_LIFECYCLE_STATUSES.has(status)) {
+    return formatLocation(TEST_DIR, taskId);
+  }
+
+  const fromFilesystem = detectLocationFromFilesystem(taskId);
+  if (fromFilesystem) {
+    return fromFilesystem;
+  }
+
+  // Partial update with no lifecycle or environment change: keep existing location.
+  if (
+    existing?.location &&
+    payload.environment === undefined &&
+    payload.status === undefined
+  ) {
+    return existing.location;
+  }
+
+  return defaultLocation(taskId, environment);
+}
 
 const ALL_FIELDS = [
   'task_id',
@@ -90,7 +145,7 @@ function validatePayloadFields(payload) {
 
 function buildEntry(payload) {
   const taskId = payload.task_id;
-  const location = payload.location || `${LOCATION_PREFIX}/${taskId}`.replace(/\\/g, '/');
+  const location = resolveLocation(taskId, payload, null);
   const registeredAt = payload.registered_at || new Date().toISOString();
 
   return {
@@ -119,7 +174,7 @@ function mergeIntoEntry(existing, payload) {
     }
   }
   merged.task_id = existing.task_id;
-  if (merged.location === undefined) merged.location = existing.location || `${LOCATION_PREFIX}/${existing.task_id}`.replace(/\\/g, '/');
+  merged.location = resolveLocation(existing.task_id, payload, existing);
   return merged;
 }
 
@@ -174,10 +229,10 @@ function main() {
     console.error('New task: include task_id and all required fields (name, version, status, etc.).');
     console.error('Update: include task_id plus only the fields you want to change (partial data).');
     console.error('');
-    console.error('Example (new task):');
-    console.error('  { "task_id": "my-task", "name": "My Task", "version": "1.0.0", "status": "ACTIVE", ... }');
+    console.error('Example (new task, test):');
+    console.error('  { "task_id": "my-task", "name": "My Task", "version": "1.0.0", "status": "DRAFT", "environment": "test", ... }');
     console.error('Example (update):');
-    console.error('  { "task_id": "inventory-sync", "version": "1.1.0", "status": "ACTIVE" }');
+    console.error('  { "task_id": "my-task", "version": "1.1.0", "status": "ACTIVE" }');
     console.error('');
     console.error('Task catalog:', TASK_CATALOG_PATH);
     process.exit(1);
@@ -198,4 +253,10 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { registerOrUpdateTask };
+module.exports = {
+  registerOrUpdateTask,
+  resolveLocation,
+  defaultLocation,
+  detectLocationFromFilesystem,
+  TEST_LIFECYCLE_STATUSES,
+};

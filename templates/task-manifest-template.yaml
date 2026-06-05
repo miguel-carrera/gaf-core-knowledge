@@ -3,8 +3,8 @@
 # Location: Test/{task_id}/manifest.yaml or Production/{task_id}/manifest.yaml
 # storage_id values must match keys in storage-map.yaml.
 
-task_id: inventory-sync
-name: "Inventory Sync from Google Drive"
+task_id: my-task
+name: "My Task Display Name"
 version: "1.0.0"
 effort_time: "30 min per run" # Estimated human time this task currently consumes
 
@@ -12,30 +12,20 @@ effort_time: "30 min per run" # Estimated human time this task currently consume
 # Look up each storage_id in storage-registry/storage-map.yaml for connection details.
 storage_dependencies:
   - storage_id: relational_db
-    entities: [inventory]
-    access: [read, write]
-
-  - storage_id: object_store
-    entities: [products]
-    access: [read]
-
-# Optional: cache for idempotency or session state
-  - storage_id: cache_layer
-    entities: [session]
+    entities: [my_table]
     access: [read, write]
 
 # Shared library clients this automation depends on.
-# Folder paths are relative to shared/ and may include version in the folder name
-# (e.g. clients/google-drive-v1.x.x, clients/log-writer-v2.x.x).
+# Folder paths are relative to shared/ and must reference published versioned folders (_v<n.n.n>).
 shared_dependencies:
   - name: google-drive-client
-    folder: clients/google-drive-v1.x.x
+    folder: clients/google-drive_v1.0.0
   - name: log-writer
-    folder: clients/log-writer-v2.x.x
+    folder: clients/log-writer_v1.0.0
 
 # What to do when data is missing or the task fails (e.g. notify, fallback). Also document in automation doc FAILSAFE & ERROR HANDLING.
 failure_protocol:
   on_data_missing: "Log to automation log file with status failed; notify #ops on Slack."
   on_system_failure: "Create incident report; ping Task Owner."
 
-# Schema and semantics: see data-dictionary.md and schemas/ for field definitions.
+# Schema and semantics: see data-dictionary.yaml and schemas/ (add entities via Brain scripts).

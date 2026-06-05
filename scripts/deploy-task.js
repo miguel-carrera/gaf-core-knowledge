@@ -71,7 +71,7 @@ function main() {
   const taskId = process.argv[2];
   if (!taskId) {
     console.error('Usage: node deploy-task.js <task_id>');
-    console.error('Example: node deploy-task.js inventory-sync-example');
+    console.error('Example: node deploy-task.js my-task');
     console.error('');
     console.error('Source: ' + path.join(AUTOMATIONS_LIBRARY_PATH, TEST_DIR, '<task_id>'));
     console.error('Destination: ' + path.join(AUTOMATIONS_LIBRARY_PATH, PRODUCTION_DIR, '<task_id>'));

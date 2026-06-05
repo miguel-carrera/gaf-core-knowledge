@@ -14,7 +14,7 @@ This repository contains seven core components that form the Control Plane:
 
 - **Project Config** (`project-config.yaml`) — Project-level preferences (e.g., automation runtime such as Python or Node.js, and language). Set during initial setup.
 - **Storage Map** (`storage-registry/storage-map.yaml`) — Master directory mapping every data entity to its physical location and connection metadata
-- **Data Dictionary** (`storage-registry/data-dictionary.md`) — Semantic layer defining what every data field means
+- **Data Dictionary** (`storage-registry/data-dictionary.yaml`, rendered to `data-dictionary.md`) — Semantic layer defining what every data field means. **Governed:** change via `scripts/register-entity.js` only (see `docs/brain-write-policy.md`).
 - **Schema Registry** (`schemas/`) — Technical blueprints (SQL, JSON) for data validation
 - **Task Registry** (`task-registry/task-catalog.yaml`) — Central catalog of all identified tasks; tracks STATUS (DRAFT, APPROVED, IN_DEVELOPMENT, ACTIVE, DEPRECATED)
 - **Environment Reference** (`storage-registry/env-reference-*.md`) — Credential mapping guide for Test and Production environments
@@ -24,8 +24,9 @@ This repository contains seven core components that form the Control Plane:
 
 ## For AI agents: start here
 
-1. **Read [docs/concepts.md](./docs/concepts.md)** — Core framework concepts with **agent rules** for USoT, Knowledge Hub, Quality Gates, and Verification Rules. Agents must align with these concepts.
-2. **Follow [prompts/agent-workflow.md](./prompts/agent-workflow.md)** — 4-step protocol (for *running* a task), storage rules, template routing, and conventions. **Never assume or pick a task:** when asked to run the process or automate something, always ask the user for the task information first (or confirm which existing task to run), then implement.
+1. **Read [docs/brain-write-policy.md](./docs/brain-write-policy.md)** — Operational registry files must be changed **only** via `scripts/` (never edit catalog, storage map, data-dictionary YAML, project-config, or schemas by hand).
+2. **Read [docs/concepts.md](./docs/concepts.md)** — Core framework concepts with **agent rules** for USoT, Knowledge Hub, Quality Gates, and Verification Rules. Agents must align with these concepts.
+3. **Follow [prompts/agent-workflow.md](./prompts/agent-workflow.md)** — 4-step protocol (for *running* a task), storage rules, template routing, and conventions. **Never assume or pick a task:** when asked to run the process or automate something, always ask the user for the task information first (or confirm which existing task to run), then implement.
 
 From there, use the **storage-registry** (storage-map, data-dictionary, env-reference-test, env-reference-production), **task-registry** (task-catalog), and **schemas/** as the single source of truth for all data access and task discovery.
 
@@ -40,5 +41,5 @@ From there, use the **storage-registry** (storage-map, data-dictionary, env-refe
 - **Task complexity tiers:** [docs/task-complexity-tiers.md](./docs/task-complexity-tiers.md) — SIMPLE, MID_COMPLEX, COMPLEX classifications
 - **How requirement intake maps to artifacts:** [docs/intake-to-artifacts.md](./docs/intake-to-artifacts.md) — Detailed Phase 1 guide for mapping requirements to GAF artifacts
 - **Templates:** [templates/TEMPLATE_INDEX.md](./templates/TEMPLATE_INDEX.md) — Documentation templates for each lifecycle phase
-- **Registered tasks catalog:** [task-registry/task-catalog.yaml](./task-registry/task-catalog.yaml) — Central registry of tasks; production tasks have STATUS=ACTIVE (see `schemas/allowed-values.md` for full status lifecycle)
+- **Registered tasks catalog:** [task-registry/task-catalog.yaml](./task-registry/task-catalog.yaml) — Updated via `scripts/register-task.js` / `deploy-task.js` (see `docs/brain-write-policy.md`)
 - **Required environment variables:** [storage-registry/env-reference-test.md](./storage-registry/env-reference-test.md) (test) | [storage-registry/env-reference-production.md](./storage-registry/env-reference-production.md) (production)

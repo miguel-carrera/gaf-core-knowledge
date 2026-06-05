@@ -8,7 +8,7 @@ Definitions of core terms used across the Gitarius Automation Framework. Agents 
 
 The **Unified Source of Truth** is the set of verified, authoritative data that all automations and agents are required to use for a given domain. No automation should pull from ad-hoc or unverified sources when USoT data exists.
 
-- **Where it is expressed:** For each automation, the USoT is declared in the **task-definition** (PRIMARY_SOURCE, REQUIRED_FIELDS) and in the **automation doc** (DATA LINEAGE / USoT). The actual data lives in the **Storage** pillar (relational_db, object_store, vector_store) and is discovered via `storage-map.yaml` and `data-dictionary.md`.
+- **Where it is expressed:** For each automation, the USoT is declared in the **task-definition** (PRIMARY_SOURCE, REQUIRED_FIELDS) and in the **automation doc** (DATA LINEAGE / USoT). The actual data lives in the **Storage** pillar (relational_db, object_store, vector_store) and is discovered via `storage-map.yaml` and `data-dictionary.yaml` (human view: generated `data-dictionary.md`).
 - **Agent rule:** Always read from the storage nodes and entities listed in the task's manifest and task-definition. Never substitute an external or unlisted source when the task specifies a USoT location.
 
 ---
@@ -17,7 +17,7 @@ The **Unified Source of Truth** is the set of verified, authoritative data that 
 
 The **Knowledge Hub** is the single reference point for *how* to access and interpret data. In GAF it is implemented by:
 
-- **storage-registry/** — `storage-map.yaml` (where data lives, how to connect), `data-dictionary.md` (what fields mean), `env-reference-test.md` and `env-reference-production.md` (required env vars per environment).
+- **storage-registry/** — `storage-map.yaml` (where data lives, how to connect), `data-dictionary.yaml` (what fields mean; `data-dictionary.md` is generated), `env-reference-test.md` and `env-reference-production.md` (required env vars per environment; human-edited).
 - **schemas/** — Technical definitions (SQL, vector metadata, cache patterns, allowed values).
 
 Agents and scripts must use the Knowledge Hub (this repo's storage-registry + schemas) as the exclusive reference for connection metadata, entity semantics, and schema validation. There is no second source for "where to connect" or "what this field means."
@@ -28,7 +28,7 @@ Agents and scripts must use the Knowledge Hub (this repo's storage-registry + sc
 
 **Quality Gates** are checks that ensure data and outputs meet the framework's rules before they are used or persisted.
 
-- **Schema compliance:** Before writing to any storage, validate payloads against the definitions in `schemas/db-tables.sql` and `storage-registry/data-dictionary.md`. Never write to `relational_db` without validating against the corresponding SQL schema.
+- **Schema compliance:** Before writing to any storage, validate payloads against `schemas/db-tables.sql` and `storage-registry/data-dictionary.yaml`. Never write to `relational_db` without validating against the corresponding SQL schema.
 - **Validation checklist:** Before deployment, automations are checked via `validation-checklist-template.md` (storage registry compliance, no hardcoded secrets, scope limited to declared entities).
 - **Agent rule:** Treat schema validation as a mandatory gate. If data does not match the schema, do not write it; surface an error and follow the task's failure protocol.
 
@@ -66,7 +66,7 @@ Agents and scripts must use the Knowledge Hub (this repo's storage-registry + sc
 **Declarative Governance** ensures that business rules are stored centrally in "The Brain" (core-knowledge) and automatically flow down to all automations ("Hands"). This creates a single source of truth for rules, schemas, and data definitions.
 
 - **Where it is expressed:** All rules, schemas, and data definitions live in **core-knowledge** (storage-registry, schemas, data-dictionary). When these are updated, all automations automatically inherit the changes without requiring code modifications. The Brain components (Storage Map, Data Dictionary, Schema Registry) are the authoritative sources.
-- **Agent rule:** Always reference the Brain (core-knowledge) as the authoritative source for rules, schemas, and data definitions. Never hard-code business logic or data structures that should be defined in the Brain. When a schema or rule changes in the Brain, all automations must immediately follow the new definition. If you need to change a business rule or data structure, update it in the Brain first, not in individual automation scripts.
+- **Agent rule:** Always reference the Brain (core-knowledge) as the authoritative source for rules, schemas, and data definitions. Never hard-code business logic or data structures that should be defined in the Brain. When a schema or rule changes in the Brain, all automations must immediately follow the new definition. **Update governed Brain files only via `scripts/`** (see `docs/brain-write-policy.md`), not by editing registry YAML/SQL/Markdown directly.
 
 ---
 

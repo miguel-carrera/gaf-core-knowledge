@@ -9,7 +9,7 @@
 
 ## 2. ERROR_CONTEXT
 - **ERROR_MESSAGE**: [Raw stack trace or error string]
-- **LAST_SUCCESSFUL_ENTITY**: [e.g., Successfully read 'inventory', failed writing 'S3']
+- **LAST_SUCCESSFUL_ENTITY**: [e.g., Successfully read 'my_table', failed writing 'S3']
 - **INPUT_PAYLOAD_SNAPSHOT**: 
   ```json
   [Insert snippet of data being processed at time of failure]

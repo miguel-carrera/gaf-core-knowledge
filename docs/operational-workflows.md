@@ -6,6 +6,9 @@ The Gitarius Automation Framework operates through five distinct operational wor
 > - **3-Phase Process:** See [3-phase-process.md](./3-phase-process.md) for the detailed development lifecycle (Phase 1, 2, 3)
 > - **Intake Mapping:** See [intake-to-artifacts.md](./intake-to-artifacts.md) for detailed Phase 1 guidance
 > - **Agent Workflow:** See [prompts/agent-workflow.md](../prompts/agent-workflow.md) for the 4-Step Protocol
+> - **Brain registry writes:** See [brain-write-policy.md](./brain-write-policy.md) — do not edit catalog, storage map, data dictionary YAML, project-config, or schemas by hand; use `scripts/` from the core-knowledge root
+
+**Script convention:** All commands below are run from the **core-knowledge root** (the folder that contains `scripts/` and `task-registry/`), unless noted.
 
 ---
 
@@ -26,15 +29,33 @@ The Gitarius Automation Framework operates through five distinct operational wor
      - Error Handling (Failure protocol)
      - Benchmarks (Success criteria)
 
-2. **Create formal record:**
-   - Document requirements in a structured format
-   - Add to **Task Registry** with status **DRAFT** (this can be via `task-registry/task-catalog.yaml` or a tracking system; assign task_id)
-   - Once requirements are formally signed off, update status to **APPROVED**
+2. **Create formal record (Task Registry):**
+   - Document requirements in a structured format and assign `task_id`
+   - Prepare a JSON payload (see `scripts/task-payload.example.json`) with at least: `task_id`, `name`, `version`, `status` (`DRAFT`), `complexity_tier`, `owner`, `trigger`, `environment`, `shared_dependencies`, `storage_dependencies`, `business_goal`, `success_metric`
+   - Register via script (do not edit `task-catalog.yaml` by hand):
+     ```bash
+     node scripts/register-task.js <task-payload.json>
+     ```
+   - After sign-off, update status to **APPROVED** with a partial payload:
+     ```bash
+     # task-payload-approved.json: { "task_id": "my-task", "status": "APPROVED" }
+     node scripts/register-task.js task-payload-approved.json
+     ```
 
-3. **Verify prerequisites:**
-   - Ensure all required data sources exist in `storage-registry/storage-map.yaml`
-   - Verify entities are documented in `storage-registry/data-dictionary.md`
-   - If data sources don't exist, they must be added to storage registry first
+3. **Verify prerequisites (Storage Registry & schemas):**
+   - Ensure storage nodes exist in `storage-registry/storage-map.yaml` (read-only check, or add via script):
+     ```bash
+     node scripts/register-storage-node.js <storage-node-payload.json>
+     ```
+   - Ensure entities exist in `storage-registry/data-dictionary.yaml` (canonical; regenerates `data-dictionary.md`):
+     ```bash
+     node scripts/register-entity.js <entity-payload.json>
+     ```
+   - For relational tables, keep `schemas/db-tables.sql` in sync:
+     ```bash
+     node scripts/update-db-schema.js <db-schema-payload.json>
+     ```
+   - See [brain-write-policy.md](./brain-write-policy.md) and `scripts/README.md` for payload shapes
 
 ### Result
 
@@ -58,16 +79,20 @@ Follow the **3-Phase Process** (see [3-phase-process.md](./3-phase-process.md) f
 1. Create task folder: `Test/{task_id}/` (relative to automations library root)
 2. Create `task-definition.md` using `templates/task-definition-template.md`
 3. Create `manifest.yaml` using `templates/task-manifest-template.yaml`
-4. Map all data sources to `storage-map.yaml` and `data-dictionary.md`
+4. Map all data sources via Brain scripts (not manual YAML/Markdown edits):
+   - Storage nodes: `node scripts/register-storage-node.js <storage-node-payload.json>`
+   - Entities: `node scripts/register-entity.js <entity-payload.json>`
+   - Relational DDL: `node scripts/update-db-schema.js <db-schema-payload.json>`
+   - Optional: `node scripts/render-data-dictionary.js` if you need to refresh the human-readable `.md` without changing entities
 5. Get user confirmation that documentation is complete
 
 #### Phase 2: Implementation
 1. Follow the **4-Step Protocol** (see [prompts/agent-workflow.md](../prompts/agent-workflow.md)):
    - **Step 1:** Identify the Task (Read manifest and task-definition)
    - **Step 2:** Locate the Data (Consult storage-map.yaml)
-   - **Step 3:** Understand the Entity (Use data-dictionary.md)
-   - **Step 4:** Validate the Schema (Check against schemas before reading/writing)
-2. **Check project config:** Read `project-config.yaml` for `automation_runtime` (e.g. python, nodejs) and `automation_language` (e.g. python, javascript, typescript). Use these when implementing unless the user explicitly requests otherwise for this task.
+   - **Step 3:** Understand the Entity (Use `storage-registry/data-dictionary.yaml`; human view: generated `data-dictionary.md`)
+   - **Step 4:** Validate the Schema (Check `schemas/db-tables.sql` and `schemas/allowed-values.md` before reading/writing)
+2. **Check project config:** Read `project-config.yaml` for `automation_runtime` and `automation_language`. To change project defaults, use `node scripts/update-project-config.js <project-config-payload.json>` — do not edit `project-config.yaml` by hand.
 3. Implement automation code in test folder
    - For MID_COMPLEX and COMPLEX tasks, implement all internal simple sub-task modules that belong to the same `task_id` inside this single folder (as separate files/functions). Do **not** create additional `test/{sub_task_id}/` folders or new Task Registry entries for these internal simple sub-task modules unless they are meant to be reused as standalone tasks across multiple workflows.
    - Standard Node runtime layout is required per task folder: use `run.js` as the orchestrator entrypoint and place internal modules/subtasks under `scripts/` (invoked from `run.js`).
@@ -124,7 +149,7 @@ The task status is **IN\_DEVELOPMENT** during the build. A completed automation 
    - Update `task-definition.md` with new requirements
    - Update `manifest.yaml` if storage_dependencies change
    - Update `automation-doc.md` with new logic or constraints
-   - If data sources change, update `storage-map.yaml` and `data-dictionary.md` first
+   - If data sources change, update the Brain registry via scripts first (`register-storage-node.js`, `register-entity.js`, `update-db-schema.js` as needed; see [brain-write-policy.md](./brain-write-policy.md))
 
 3. **Re-implement (Phase 2):**
    - Update code in `Test/{task_id}/`
@@ -169,55 +194,43 @@ An improved automation that remains synchronized with business needs and framewo
 - ✅ Validation checklist signed off
 - ✅ All success criteria met
 - ✅ Automation tested and working in test environment
+- ✅ Task exists under `Test/{task_id}/` in the automations library
+- ✅ All `manifest.yaml` shared dependencies are **published** (folder names end with `_v<n.n.n>`); if not, publish first:
+  ```bash
+  node scripts/publish-library.js <category> <library_name> [major|minor|patch]
+  ```
+- ✅ Task is registered in the catalog (or will be updated by deploy); use `register-task.js` first if the task is not yet in `task-catalog.yaml`
 
 ### Step-by-Step Process
 
-1. **Copy to Production:**
-   - Manually copy entire task folder from:
-     - Source: `Test/{task_id}/`
-     - Destination: `Production/{task_id}/` (paths relative to automations library root)
-   - Ensure all files are copied:
-     - `task-definition.md`
-     - `manifest.yaml`
-     - `automation-doc.md`
-     - All code files
-     - Any configuration files
+**Use the deploy script only** — do not manually copy `Test/` → `Production/`, edit production `STATUS`, or patch `task-catalog.yaml` by hand.
 
-2. **Update Status:**
-   - Open `Production/{task_id}/task-definition.md` (relative to automations library root)
-   - Set STATUS to `ACTIVE`
-   - Verify VERSION is correct
+1. **Deploy from core-knowledge root:**
+   ```bash
+   node scripts/deploy-task.js <task_id>
+   ```
+   Example:
+   ```bash
+   node scripts/deploy-task.js my-task
+   ```
 
-3. **Register in Task Catalog:**
-   - Open `task-registry/task-catalog.yaml`
-   - Add new entry under `registered_tasks:`:
-     ```yaml
-     {task_id}:
-       task_id: {task_id}
-       name: "{Task Name}"
-       version: "{version}"
-       status: ACTIVE
-       complexity_tier: {SIMPLE | MID_COMPLEX | COMPLEX}
-       owner: "{Owner Name/Department}"
-       trigger: {EVENT | SCHEDULE | MANUAL}
-       environment: production
-       registered_at: "{ISO-8601 timestamp}"
-       location: "Production/{task_id}"  # relative to automations library root
-       shared_dependencies:
-         - name: "{shared_lib_name}"
-           folder: "clients/{shared_lib_folder}"  # relative to shared/; folder name may include version, e.g. clients/{shared_lib_folder}-v1
-       storage_dependencies:
-         - storage_id: {storage_id}
-           access: [read, write]
-       business_goal: "{Business goal}"
-       success_metric: "{Success metric}"
-     ```
-   - Update `last_updated` timestamp at top of file
+   The script:
+   - Copies `Test/{task_id}/` → `Production/{task_id}/` (automations library root)
+   - Sets `STATUS: ACTIVE` in `Production/{task_id}/task-definition.md`
+   - Updates `task-registry/task-catalog.yaml` (`status: ACTIVE`, `environment: production`, `last_updated`)
 
-4. **Verify Deployment:**
-   - Confirm task folder exists in production
-   - Verify task-definition STATUS is ACTIVE
-   - Confirm entry exists in task-catalog.yaml
+   If shared libraries are still dev folders (no `_v*.*.*` suffix), deploy aborts with a list — publish them, update the manifest to reference versioned folders, then re-run deploy.
+
+2. **If the task is new to the catalog**, register (or refresh metadata) before or after deploy with a full or partial payload:
+   ```bash
+   node scripts/register-task.js <task-payload.json>
+   ```
+   `deploy-task.js` updates catalog status for an existing `task_id`; use `register-task.js` for initial catalog fields (`name`, `storage_dependencies`, etc.).
+
+3. **Verify deployment:**
+   - Confirm `Production/{task_id}/` exists in the automations library
+   - Verify `Production/{task_id}/task-definition.md` has `STATUS: ACTIVE`
+   - Confirm `task-registry/task-catalog.yaml` entry is `ACTIVE` / `environment: production`
    - Test production environment connection (if possible)
 
 ### Result
@@ -234,7 +247,9 @@ The task's status in the **Task Registry** is updated to **ACTIVE**, signaling i
 ### Reference
 
 - **Deployment Details:** See [3-phase-process.md](./3-phase-process.md) - Post-Validation: Deployment section
-- **Task Catalog:** `task-registry/task-catalog.yaml`
+- **Deploy script:** `scripts/deploy-task.js` — see `scripts/README.md`
+- **Brain write policy:** [brain-write-policy.md](./brain-write-policy.md)
+- **Task Catalog:** `task-registry/task-catalog.yaml` (read-only for agents; writes via `register-task.js` / `deploy-task.js`)
 
 ---
 
@@ -269,7 +284,7 @@ The task's status in the **Task Registry** is updated to **ACTIVE**, signaling i
    - Monitor execution for errors
 
 4. **Log the Run:**
-   - Write log entry to automation log file (see `storage-registry/data-dictionary.md` §2)
+   - Write log entry to the automation log file (path/format from the `file_log` entity in `storage-registry/data-dictionary.yaml`; human view: `data-dictionary.md`)
    - **At start:** Status = `running`
      ```json
      {
@@ -305,7 +320,7 @@ The task's status in the **Task Registry** is updated to **ACTIVE**, signaling i
 
 ### Logging Requirements
 
-- **Log Location:** File-based (see `storage-registry/data-dictionary.md` §2)
+- **Log Location:** File-based (defined by `file_log` entity in `data-dictionary.yaml` / generated `data-dictionary.md`)
 - **Log Format:** JSON with required fields: `agent_id`, `task_name`, `status`, `created_at`
 - **Status Values:** Must use `schemas/allowed-values.md` values only
 - **Log Every Run:** Both successful and failed runs must be logged
@@ -316,7 +331,7 @@ Real-world task completion with a full audit trail, ensuring high-fidelity execu
 
 ### Reference
 
-- **Automation Logging:** See `storage-registry/data-dictionary.md` §2
+- **Automation Logging:** See `storage-registry/data-dictionary.yaml` (`file_log` entities)
 - **Allowed Status Values:** `schemas/allowed-values.md`
 - **Incident Reporting:** `templates/incident-report-template.md`
 
@@ -345,3 +360,4 @@ Register → Automate → Deploy → Run
 - **Validation Required:** Deploy only happens after validation passes
 - **Audit Trail:** All runs must be logged
 - **USoT Compliance:** All workflows must respect Unified Source of Truth
+- **Brain registry:** Governed files are updated only via `scripts/` (see [brain-write-policy.md](./brain-write-policy.md))

@@ -24,7 +24,8 @@
 | | | Automation doc | OBJECTIVE, KPI & IMPACT |
 | **3. Source of Truth** | Required data points, USoT location, verification rules | Task definition | Section 3 (DATA_INTEGRATION): STORAGE_ID, ENTITY, REQUIRED_FIELDS, DATA_INTEGRITY_CHECK |
 | | | Manifest | storage_dependencies (storage_id, entities, access) |
-| | | Data dictionary + storage-map | Ensure entities exist in storage-map and data-dictionary |
+| | | Data dictionary + storage-map | Ensure entities exist (via `register-storage-node.js`, `register-entity.js`; see [brain-write-policy.md](./brain-write-policy.md)) |
+| | | Task registry | Register task via `register-task.js` when onboarding (status `DRAFT` / `APPROVED`) |
 | **4. Logic & trigger** | Trigger, step-by-step logic, hard constraints | Task definition | Section 4 (EXECUTION_LOGIC): TRIGGER, LOGIC_STEPS, HARD_CONSTRAINTS |
 | | | Automation doc | BUSINESS LOGIC (AI GUIDELINES), Transformation Rules, Hard Constraints |
 | **5. Output** | Destination, output format | Task definition | Section 5 (OUTPUT_SPECIFICATION): DESTINATION_STORAGE_ID, DESTINATION_ENTITY, OUTPUT_FORMAT |
@@ -64,10 +65,15 @@ Follow these steps to complete Phase 1 (Intake & Documentation):
    - **Critical:** Declare all `storage_dependencies` (storage_id, entities, access) from USoT location
    - Include optional `failure_protocol` if specified
 
-5. **Map to Storage Registry** — Verify and map all data sources:
-   - Ensure all entities exist in `storage-registry/storage-map.yaml`
-   - Ensure all entities are documented in `storage-registry/data-dictionary.md`
-   - If entities don't exist, they must be added to storage-map and data-dictionary before proceeding
+5. **Map to Storage Registry (scripts)** — Verify and map all data sources:
+   - Read `storage-registry/storage-map.yaml` and `data-dictionary.yaml` (generated `data-dictionary.md` for review)
+   - If nodes or entities are missing, add them via scripts from core-knowledge root (do not edit governed files by hand):
+     ```bash
+     node scripts/register-storage-node.js <storage-node-payload.json>
+     node scripts/register-entity.js <entity-payload.json>
+     node scripts/update-db-schema.js <db-schema-payload.json>
+     ```
+   - Register the task in the catalog when ready: `node scripts/register-task.js <task-payload.json>`
 
 6. **User confirmation** — Get user confirmation that:
    - All requirements are captured correctly
@@ -85,7 +91,8 @@ Before proceeding to Phase 2 (Implementation), verify:
 - [ ] Task definition created (`task-definition.md`) with all 5 sections complete
 - [ ] Manifest created (`manifest.yaml`) with all storage_dependencies declared
 - [ ] All STORAGE_ID values match keys in `storage-map.yaml`
-- [ ] All ENTITY values exist in `storage-map.yaml` and `data-dictionary.md`
+- [ ] All ENTITY values exist in `storage-map.yaml` and `data-dictionary.yaml`
+- [ ] Task registered in catalog via `register-task.js` when applicable
 - [ ] All data sources mapped to storage registry
 - [ ] User has confirmed and approved the documentation
 - [ ] No assumptions made — all requirements explicitly documented
@@ -100,13 +107,13 @@ After completing Phase 1:
 
 - **Phase 2 (Implementation):** See [prompts/agent-workflow.md](../prompts/agent-workflow.md) for the 4-Step Protocol and implementation details
 - **Phase 3 (Validation & Testing):** See [3-phase-process.md](./3-phase-process.md) for validation requirements and use `templates/validation-checklist-template.md` for the checklist
-- **Deployment:** After Phase 3 validation passes, see [3-phase-process.md](./3-phase-process.md) for deployment steps
+- **Deployment:** After Phase 3 validation passes, see [operational-workflows.md](./operational-workflows.md) §4 (`deploy-task.js`)
 
 ---
 
 ## Key Principles
 
 - **Documentation first:** No code is written until Phase 1 is 100% complete
-- **USoT mapping required:** All data sources must be mapped to storage-map.yaml before proceeding
+- **USoT mapping required:** All data sources must exist in storage-map and data-dictionary (use Brain scripts to add missing definitions)
 - **Declarative Access:** Only storage nodes and entities declared in the manifest can be used
 - **No assumptions:** Every requirement must be explicitly documented and confirmed

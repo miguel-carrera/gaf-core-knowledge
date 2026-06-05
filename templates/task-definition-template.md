@@ -1,6 +1,6 @@
 # [TASK_ID]: [TASK_NAME]
 
-**TEMPLATE:** Copy this template into `Test/{task_id}/task-definition.md` (for test) or `Production/{task_id}/task-definition.md` (for production), relative to the automations library root and fill for each new task. Map STORAGE_ID and ENTITY to your project’s `storage-map.yaml` and `data-dictionary.md`.
+**TEMPLATE:** Copy this template into `Test/{task_id}/task-definition.md` (for test) or `Production/{task_id}/task-definition.md` (for production), relative to the automations library root and fill for each new task. Map STORAGE_ID and ENTITY to your project’s `storage-map.yaml` and `data-dictionary.yaml` (see generated `data-dictionary.md`).
 
 ## 1. METADATA
 - **OWNER**: [Name/Department]
@@ -26,11 +26,11 @@
 ---
 
 ## 4. DATA_INTEGRATION (SOURCE_OF_TRUTH)
-> **Instruction for Agent**: Map these to `storage-map.yaml` and `data-dictionary.md`.
+> **Instruction for Agent**: Map these to `storage-map.yaml` and `data-dictionary.yaml`. Add missing Brain definitions via `scripts/register-storage-node.js` and `scripts/register-entity.js` (see `docs/brain-write-policy.md`).
 
 - **PRIMARY_SOURCE**: 
   - **STORAGE_ID**: [e.g., relational_db]
-  - **ENTITY**: [e.g., inventory_table]
+  - **ENTITY**: [e.g., my_table]
 - **REQUIRED_FIELDS**: [[field_1], [field_2], [field_3]]
 - **DATA_INTEGRITY_CHECK**: [Criteria for data validity, e.g., 'Timestamp < 24h']
 

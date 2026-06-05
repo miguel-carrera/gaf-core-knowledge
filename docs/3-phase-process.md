@@ -6,6 +6,7 @@ To ensure consistency and data integrity, every automation follows a mandatory t
 - **Phase 1:** See [intake-to-artifacts.md](./intake-to-artifacts.md) for detailed mapping of requirements to artifacts
 - **Phase 2:** See [prompts/agent-workflow.md](../prompts/agent-workflow.md) for the 4-Step Protocol and implementation details
 - **Phase 3:** Use [templates/validation-checklist-template.md](../templates/validation-checklist-template.md) for the validation checklist
+- **Brain registry:** See [brain-write-policy.md](./brain-write-policy.md) and [operational-workflows.md](./operational-workflows.md) — governed files are updated via `scripts/` only (from core-knowledge root)
 
 ---
 
@@ -41,9 +42,10 @@ Before proceeding to Phase 2, you must have:
    - Template: `templates/task-manifest-template.yaml`
    - Contains: task_id, storage_dependencies, failure_protocol
 
-3. **Mapping to Storage Registry**
-   - All data sources must be mapped to `storage-map.yaml` and `data-dictionary.md`
-   - Ensure entities exist in storage-map and data-dictionary before proceeding
+3. **Mapping to Storage Registry (via scripts)**
+   - All data sources must exist in `storage-map.yaml` and `data-dictionary.yaml` before proceeding
+   - Use `register-storage-node.js`, `register-entity.js`, and `update-db-schema.js` as needed (see [brain-write-policy.md](./brain-write-policy.md))
+   - Register the task in the catalog when ready: `register-task.js` with status `DRAFT` or `APPROVED`
 
 ### Detailed Guide
 
@@ -55,8 +57,9 @@ For step-by-step instructions on mapping requirements to artifacts, see **[intak
 - [ ] Task folder created in `Test/{task_id}/` (relative to automations library root)
 - [ ] Task definition created and complete
 - [ ] Manifest created with all storage_dependencies declared
-- [ ] All data sources mapped to storage-map.yaml
-- [ ] All entities verified in data-dictionary.md
+- [ ] All data sources mapped to storage-map.yaml (via script if adding nodes)
+- [ ] All entities verified in data-dictionary.yaml (generated `data-dictionary.md` for review)
+- [ ] Task registered in catalog via `register-task.js` when applicable
 - [ ] User has confirmed and approved the documentation
 
 **Only proceed to Phase 2 when all Phase 1 items are complete.**
@@ -73,20 +76,20 @@ During this phase, the developer or AI must follow the **4-Step Protocol** as th
 
 1. **Identify the Task** — Read the manifest and task-definition
 2. **Locate the Data** — Consult storage-map.yaml to find connection details
-3. **Understand the Entity** — Use data-dictionary.md for field meanings and semantics
+3. **Understand the Entity** — Use `data-dictionary.yaml` (human view: generated `data-dictionary.md`) for field meanings and semantics
 4. **Validate the Schema** — Ensure payloads match schemas before reading/writing
 
 ### Critical Constraints
 
 - **Declarative Access:** Implementation is strictly limited to the storage nodes and entities declared in the manifest. Never access data sources not listed in `storage_dependencies`.
 - **USoT Only:** The automation must rely solely on the Unified Source of Truth. No shadow data or local files.
-- **Schema Validation:** Before writing to any storage, validate payloads against `schemas/db-tables.sql` and `storage-registry/data-dictionary.md`.
+- **Schema Validation:** Before writing to any storage, validate payloads against `schemas/db-tables.sql` and `storage-registry/data-dictionary.yaml`.
 - **No Hardcoded Secrets:** All credentials must come from environment variables via `env-reference-test.md` or `env-reference-production.md`.
 - **Runtime Self-Contained:** The automation must run without core-knowledge. Use core-knowledge at build time only. At runtime, use env vars for connections; do not import or read core-knowledge files.
 
 ### Automation Runtime and Language
 
-Use the settings in `project-config.yaml`:
+Read the settings in `project-config.yaml` (to change defaults, use `update-project-config.js` — do not edit by hand):
 - **`automation_runtime`** — Execution environment (`python` or `nodejs`). Determines package manager and file conventions.
 - **`automation_language`** — Script syntax (`python`, `javascript`, or `typescript`). When runtime is `nodejs`, use `javascript` or `typescript`; when runtime is `python`, use `python`.
 
@@ -108,7 +111,8 @@ All code is implemented in: `Test/{task_id}/` (relative to automations library r
 - **4-Step Protocol:** See [prompts/agent-workflow.md](../prompts/agent-workflow.md) for detailed protocol steps
 - **Environment Variables:** `storage-registry/env-reference-test.md` (for test environment)
 - **Schemas:** `schemas/db-tables.sql`, `schemas/allowed-values.md`
-- **Storage Registry:** `storage-registry/storage-map.yaml`, `storage-registry/data-dictionary.md`
+- **Storage Registry:** `storage-registry/storage-map.yaml`, `storage-registry/data-dictionary.yaml`
+- **Brain scripts:** `scripts/README.md`, [brain-write-policy.md](./brain-write-policy.md)
 
 ### Phase 2 Checklist
 
@@ -136,7 +140,7 @@ Every automation must pass these checks before deployment:
 
 - [ ] **Storage Registry Compliance:** Does the code use `storage-map.yaml` for all data access?
   - Verify: All storage connections reference storage-map.yaml, not hardcoded paths
-- [ ] **Schema Compliance:** Does the output match `schemas/db-tables.sql` or schemas in `storage-registry/data-dictionary.md`?
+- [ ] **Schema Compliance:** Does the output match `schemas/db-tables.sql` and entity definitions in `storage-registry/data-dictionary.yaml`?
   - Verify: All writes validate against SQL schemas or data-dictionary definitions
   - Check: Vector metadata patterns, cache key patterns match schemas
 
@@ -151,7 +155,7 @@ Every automation must pass these checks before deployment:
 
 #### 3. Storage Registry Protocols
 
-- [ ] **Data Dictionary Compliance:** All field references match `data-dictionary.md` definitions
+- [ ] **Data Dictionary Compliance:** All field references match `data-dictionary.yaml` entity definitions
 - [ ] **Entity Mapping:** All entities used exist in `storage-map.yaml`
 - [ ] **Access Methods:** Connection methods match those defined in storage-map.yaml
 
@@ -199,25 +203,25 @@ An automation is only **"Deployment Ready"** once:
 
 ## Post-Validation: Deployment
 
-**Deployment is a manual operation** that occurs after Phase 3 validation passes.
+Deployment occurs after Phase 3 validation passes. **Use the deploy script only** — see [operational-workflows.md](./operational-workflows.md) §4.
 
-### Deployment Steps
+### Deployment Steps (from core-knowledge root)
 
-1. **Copy to Production:** Manually copy the entire task folder from `Test/{task_id}/` to `Production/{task_id}/` (paths relative to automations library root)
-2. **Update Status:** Set task-definition STATUS to `ACTIVE` in the production copy
-3. **Register Task:** Add entry to `task-registry/task-catalog.yaml` (Task Registry) with:
-   - task_id, name, version
-   - status: ACTIVE (signals task is production-ready)
-   - complexity_tier, owner, trigger
-   - environment: production
-   - storage_dependencies summary
-   - business_goal, success_metric
-4. **Update Catalog:** Update `last_updated` timestamp in task-catalog.yaml
+1. **Prerequisites:** Published shared libraries (`publish-library.js` if needed); task validated in `Test/{task_id}/`
+2. **Deploy:**
+   ```bash
+   node scripts/deploy-task.js <task_id>
+   ```
+   This copies `Test/` → `Production/`, sets production `STATUS: ACTIVE`, and updates `task-catalog.yaml`.
+3. **Catalog metadata:** If the task is new to the catalog, register full metadata first or after deploy:
+   ```bash
+   node scripts/register-task.js <task-payload.json>
+   ```
 
 ### Post-Deployment
 
-- Automation is now live in production
-- Monitor execution logs
+- Automation is live in production
+- Monitor execution logs (path from `file_log` entity in `data-dictionary.yaml`)
 - Use incident-report template if failures occur
 - Use agent-handoff template for multi-session work
 
@@ -244,10 +248,9 @@ Phase 3: Validation & Testing
 ├── Test success criteria
 └── Sign off
     ↓
-Deployment (Manual)
-├── Copy to production/
-├── Update status to ACTIVE
-└── Register in task-catalog.yaml
+Deployment (Script)
+└── node scripts/deploy-task.js <task_id>
+    (+ register-task.js for catalog metadata if needed)
 ```
 
 ---

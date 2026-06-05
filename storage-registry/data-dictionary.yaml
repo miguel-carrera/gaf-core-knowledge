@@ -1,0 +1,4 @@
+version: "1.0"
+description: Semantic layer for GAF storage entities. Use with storage-map.yaml; table DDL lives in schemas/db-tables.sql.
+last_updated: null
+entities: []
