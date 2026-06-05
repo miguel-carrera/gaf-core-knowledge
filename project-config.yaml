@@ -16,4 +16,49 @@ automation_runtime: nodejs
 # - When runtime=python: use python
 # - When runtime=nodejs: use javascript or typescript
 # Supported values: python, javascript, typescript
-automation_language: typescript
+automation_language: javascript
+
+# -----------------------------------------------------------------------------
+# Local filesystem conventions for automations using local file I/O
+# -----------------------------------------------------------------------------
+# These path patterns apply to all automations that read/write local files
+# (the default). Paths are relative to the automations library root — the
+# project folder containing Test/, Production/, shared/, and logs/. Resolve it
+# via AUTOMATIONS_LIBRARY_PATH or AUTOMATIONS_LIBRARY_DIRNAME (see
+# scripts/config.js).
+#
+# Pattern (relative to automations library root):
+#   inputs:  work/{env}/input/{task_folder}/
+#   outputs: work/{env}/output/{task_folder}/
+#
+# Rules for agents building new automations:
+#   1. {env}         → resolved at runtime from NODE_ENV:
+#                       NODE_ENV unset or "test" → "Test"
+#                       NODE_ENV="production"    → "Production"
+#   2. {task_folder} → PascalCase of task_id (remove hyphens, capitalise each word).
+#                       e.g. "my-new-task" → "MyNewTask"
+#   3. Create all 4 folder variants during Phase 1 scaffold:
+#                       work/Test/input/{task_folder}/
+#                       work/Test/output/{task_folder}/
+#                       work/Production/input/{task_folder}/
+#                       work/Production/output/{task_folder}/
+#   4. Inputs and outputs may be local or remote per the task manifest.
+#      When using local paths, read/write under work/{env}/input|output/{task_folder}/.
+#      When using remote storage, use the storage nodes declared in the manifest.
+#   5. Do not use ad-hoc drop folders outside this work/{env}/{io}/{task_folder}/ pattern.
+#
+local_filesystem:
+  path_base: "automations-library-root"
+  inputs_path: "work/{env}/input/{task_folder}"
+  outputs_path: "work/{env}/output/{task_folder}"
+  env_values:
+    test: "Test"
+    production: "Production"
+  task_folder_convention: "PascalCase of task_id — remove hyphens, capitalise each word"
+  example:
+    task_id: "reporting-client-dashboard"
+    task_folder: "ReportingClientDashboard"
+    test_input: "work/Test/input/ReportingClientDashboard/"
+    test_output: "work/Test/output/ReportingClientDashboard/"
+    production_input: "work/Production/input/ReportingClientDashboard/"
+    production_output: "work/Production/output/ReportingClientDashboard/"

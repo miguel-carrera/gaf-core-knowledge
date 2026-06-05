@@ -1,5 +1,46 @@
 # The 5 Operational Workflows
 
+---
+
+## 0. Local Filesystem Conventions
+
+All automations that use local file I/O (the default) must follow this folder pattern under the **automations library root** — the project folder that contains `Test/`, `Production/`, `shared/`, and `logs/`. The folder name is project-specific; resolve it via `AUTOMATIONS_LIBRARY_PATH` or `AUTOMATIONS_LIBRARY_DIRNAME` (see `scripts/config.js`). Projects may also record the base path in `project-config.yaml → local_filesystem`.
+
+### Path pattern
+
+```
+{automations-library-root}/work/{env}/{io}/{task_folder}/
+```
+
+| Variable | Values |
+|---|---|
+| `{automations-library-root}` | Project automations library folder (sibling to core-knowledge by convention) |
+| `{env}` | `Test` (NODE_ENV unset or `test`) · `Production` (NODE_ENV=`production`) |
+| `{io}` | `input` · `output` |
+| `{task_folder}` | PascalCase of `task_id` — remove hyphens, capitalise each word |
+
+### Example
+
+`task_id: reporting-client-dashboard` → `task_folder: ReportingClientDashboard`
+
+```
+work/Test/input/ReportingClientDashboard/      ← user drops input files here
+work/Test/output/ReportingClientDashboard/     ← automation writes outputs here
+work/Production/input/ReportingClientDashboard/
+work/Production/output/ReportingClientDashboard/
+```
+
+Paths above are relative to the automations library root.
+
+### Rules
+
+1. **Create all 4 folders during Phase 1 scaffold** — even if Production won't be used immediately.
+2. **Inputs and outputs may be local or remote** — per the task manifest and declared storage nodes. When using local file I/O, read from `input/{task_folder}/` and write to `output/{task_folder}/`.
+3. **Do not use ad-hoc drop folders** — all local file I/O must use this `work/{env}/{io}/{task_folder}/` structure; do not invent parallel `input/`, `inputs/`, or `output/` paths outside `work/`.
+4. **Derive paths at runtime** — task code should resolve `work/` paths from the active environment (`Test` vs `Production`) and `task_id`, typically via a shared path-resolver utility in the task or a published shared library.
+
+---
+
 The Gitarius Automation Framework operates through five distinct operational workflows that govern the entire lifecycle of an automation, from initial registration to execution. Each workflow has clear step-by-step procedures.
 
 > **📋 Related Documentation:**
