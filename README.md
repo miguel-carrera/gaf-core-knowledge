@@ -43,3 +43,7 @@ From there, use the **storage-registry** (storage-map, data-dictionary, env-refe
 - **Templates:** [templates/TEMPLATE_INDEX.md](./templates/TEMPLATE_INDEX.md) — Documentation templates for each lifecycle phase
 - **Registered tasks catalog:** [task-registry/task-catalog.yaml](./task-registry/task-catalog.yaml) — Updated via `scripts/register-task.js` / `deploy-task.js` (see `docs/brain-write-policy.md`)
 - **Required environment variables:** [storage-registry/env-reference-test.md](./storage-registry/env-reference-test.md) (test) | [storage-registry/env-reference-production.md](./storage-registry/env-reference-production.md) (production)
+
+## License
+
+Copyright 2025 Miguel Carrera. Licensed under the [Apache License 2.0](LICENSE).
