@@ -18,14 +18,21 @@ automation_runtime: nodejs
 # Supported values: python, javascript, typescript
 automation_language: javascript
 
+# Name of the automations library folder: the sibling folder that holds Test/,
+# Production/, shared/ and logs/. Resolved relative to the parent of the
+# core-knowledge folder (i.e. ../<automations_library_dir>). Set it per project.
+# Env overrides (see scripts/config.js): AUTOMATIONS_LIBRARY_PATH (absolute path)
+# wins, then AUTOMATIONS_LIBRARY_DIRNAME, then this key.
+automations_library_dir: gaf-automations-library
+
 # -----------------------------------------------------------------------------
 # Local filesystem conventions for automations using local file I/O
 # -----------------------------------------------------------------------------
 # These path patterns apply to all automations that read/write local files
 # (the default). Paths are relative to the automations library root — the
-# project folder containing Test/, Production/, shared/, and logs/. Resolve it
-# via AUTOMATIONS_LIBRARY_PATH or AUTOMATIONS_LIBRARY_DIRNAME (see
-# scripts/config.js).
+# project folder containing Test/, Production/, shared/, and logs/. It is
+# resolved in this order (see scripts/config.js): env AUTOMATIONS_LIBRARY_PATH,
+# env AUTOMATIONS_LIBRARY_DIRNAME, then automations_library_dir above.
 #
 # Pattern (relative to automations library root):
 #   inputs:  work/{env}/input/{task_folder}/

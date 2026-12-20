@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Partial update of project-config.yaml from JSON payload.
- * Include only keys to change (e.g. automation_runtime, automation_language).
+ * Include only keys to change (e.g. automation_runtime, automation_language, automations_library_dir).
  */
 
 const fs = require('fs');
@@ -9,11 +9,17 @@ const YAML = require('yaml');
 const { loadJsonPayload } = require('./lib/load-payload.js');
 const { PROJECT_CONFIG_PATH } = require('./config.js');
 
-const ALLOWED_KEYS = ['version', 'description', 'automation_runtime', 'automation_language'];
+const ALLOWED_KEYS = ['version', 'description', 'automation_runtime', 'automation_language', 'automations_library_dir'];
 const RUNTIME_VALUES = ['python', 'nodejs'];
 const LANGUAGE_VALUES = ['python', 'javascript', 'typescript'];
 
 function validatePayload(payload) {
+  if (payload.automations_library_dir !== undefined) {
+    const dir = payload.automations_library_dir;
+    if (typeof dir !== 'string' || !dir.trim() || /[\\/]/.test(dir) || dir.trim() === '.' || dir.trim() === '..') {
+      throw new Error('automations_library_dir must be a folder name (no path separators), e.g. "gaf-automations-library"');
+    }
+  }
   if (payload.automation_runtime !== undefined && !RUNTIME_VALUES.includes(payload.automation_runtime)) {
     throw new Error('automation_runtime must be one of: ' + RUNTIME_VALUES.join(', '));
   }
@@ -49,7 +55,7 @@ function main() {
   const inputPath = process.argv[2];
   if (!inputPath) {
     console.error('Usage: node update-project-config.js <project-config-payload.json>');
-    console.error('Example: { "automation_runtime": "nodejs", "automation_language": "javascript" }');
+    console.error('Example: { "automation_runtime": "nodejs", "automation_language": "javascript", "automations_library_dir": "gaf-automations-library" }');
     process.exit(1);
   }
 

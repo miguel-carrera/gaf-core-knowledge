@@ -12,7 +12,22 @@ Install dependencies once: `cd scripts && npm install`
 
 - **`config.js`** — Paths for task catalog, storage map, data dictionary (YAML + MD), project config, schemas, and automations library folders.
 
-Change the automations library location with `AUTOMATIONS_LIBRARY_PATH` or `AUTOMATIONS_LIBRARY_DIRNAME`.
+### Automations library location
+
+The automations library is the sibling folder of core-knowledge that holds `Test/`, `Production/`, `shared/` and `logs/`. Its folder name is project configuration, not code: set it in **`project-config.yaml`**:
+
+```yaml
+automations_library_dir: gaf-automations-library   # resolved as ../<name> from core-knowledge
+```
+
+`config.js` resolves `AUTOMATIONS_LIBRARY_PATH` in this order:
+
+1. env `AUTOMATIONS_LIBRARY_PATH` — absolute path to the library
+2. env `AUTOMATIONS_LIBRARY_DIRNAME` — sibling folder name
+3. `automations_library_dir` in `project-config.yaml` — sibling folder name
+4. none set → error naming the `automations_library_dir` key (there is no built-in default)
+
+The resolved folder must exist and contain `Test/` and `Production/`, otherwise scripts fail with the resolved path in the message. The path is resolved on first use, so scripts that don't touch the library (registry updates) still run when it isn't configured.
 
 ## Scripts
 
