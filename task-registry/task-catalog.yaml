@@ -1,4 +1,4 @@
 version: "1.0"
 last_updated: null
-description: Global registry of automation tasks across lifecycle statuses. Register via register-task.js (DRAFT/IN_DEVELOPMENT in Test/). Production entries use STATUS=ACTIVE and environment=production after deploy-task.js.
+description: Global registry of automation tasks across lifecycle statuses. Register via register-task.js (DRAFT through VALIDATED in Test/). Production entries use STATUS=ACTIVE and environment=production after deploy-task.js.
 registered_tasks: {}
