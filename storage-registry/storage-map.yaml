@@ -1,11 +1,7 @@
-# TEMPLATE: Customize storage nodes, aliases, and env vars for your environment.
-# When you add/remove nodes or change table lists, use scripts/register-storage-node.js; bump version; update data-dictionary.yaml + schemas/ via scripts.
-# Example aliases (PrimarySQL, MediaVault, etc.) are placeholders—replace with your project's tables via register-storage-node.js.
 version: "1.0"
 environment: production
 description: "Global registry of storage locations for the GAF ecosystem."
 
-# Customize: add/remove nodes; set your real env var names, tables, index, and bucket names.
 storage_nodes:
   relational_db:
     alias: "PrimarySQL"
